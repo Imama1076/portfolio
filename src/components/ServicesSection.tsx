@@ -94,8 +94,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
       className="w-full bg-white border-b border-[#e5e2da] select-none overflow-hidden"
     >
       <div className="w-full px-3 sm:px-5 md:px-6 pt-3 sm:pt-4 pb-16 sm:pb-20">
-        {/* TOP BENTO BANNER (Dark Rounded Card matching Image 3 layout structure) */}
-        <div className="relative rounded-[24px] sm:rounded-[28px] bg-[#141414] text-white overflow-hidden lg:min-h-[460px] xl:min-h-[500px] flex flex-col justify-between">
+        {/* TOP BENTO BANNER (Taller Dark Rounded Card aligned down to the red marker line) */}
+        <div className="relative rounded-[24px] sm:rounded-[28px] bg-[#141414] text-white overflow-hidden lg:min-h-[560px] xl:min-h-[600px] flex flex-col justify-between">
           <ParticleField density={34} tone="light" scrollSync />
 
           {/* Centered 3D Studio Backdrop */}
@@ -162,7 +162,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
           </div>
 
           {/* MIDDLE BAND: Line 1 on Left aligned side-by-side with Subtext & Pills on Right */}
-          <div className="relative z-10 px-5 sm:px-8 md:px-10 pt-10 sm:pt-14 lg:pt-16 pb-4 sm:pb-5 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-end">
+          <div className="relative z-10 px-5 sm:px-8 md:px-10 pt-14 sm:pt-20 lg:pt-28 pb-5 sm:pb-6 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-end">
             <div className="lg:col-span-6 order-2 lg:order-1">
               <AnimatePresence mode="wait">
                 <motion.h2
@@ -208,7 +208,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
           {/* BOTTOM CUTOUT ROW: Compact White Notch Left (Title + Desc + Monogram Badges) & Giant Line 2 Right */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-end">
             {/* Bottom-Left White Cutout Step */}
-            <div className="lg:col-span-4 relative bg-white text-[#191817] rounded-2xl lg:rounded-none lg:rounded-tr-[28px] m-3 lg:m-0 pt-5 pr-5 sm:pr-6 pb-3 lg:pb-2 pl-4 sm:pl-5 lg:pl-3 order-2 lg:order-1">
+            <div className="lg:col-span-4 relative bg-white text-[#191817] rounded-2xl lg:rounded-none lg:rounded-tr-[28px] m-3 lg:m-0 pt-6 pr-5 sm:pr-6 pb-4 lg:pb-5 pl-4 sm:pl-5 lg:pl-3 order-2 lg:order-1">
               <div
                 className="hidden lg:block pointer-events-none absolute bottom-full left-0 w-7 h-7"
                 style={{
@@ -245,7 +245,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
             </div>
 
             {/* Bottom-Right Dark Extension: Giant Line 2 Right Beside Cutout & Directly Under Pills */}
-            <div className="lg:col-span-8 px-5 sm:px-8 md:px-10 pt-0 pb-5 sm:pb-7 lg:pt-2 lg:pb-10 lg:pl-6 flex items-end justify-start text-left order-1 lg:order-2">
+            <div className="lg:col-span-8 px-5 sm:px-8 md:px-10 pt-0 pb-6 sm:pb-8 lg:pt-3 lg:pb-14 lg:pl-6 flex items-end justify-start text-left order-1 lg:order-2">
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${activePill.id}-l2`}
@@ -264,13 +264,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
         </div>
 
         {/* LOWER 3-COLUMN SECTION (Left Thumbnail Under Cutout | Center Heading + CTA | Right 3 Stacked Benefits) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-4 sm:pt-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-5 sm:pt-6">
           {/* Column 1 (Left ~33%): Rounded Preview Thumbnail sitting directly under the White Cutout Step */}
           <div className="lg:col-span-4 px-1 sm:px-0">
             <motion.div
               style={{ scale: thumbScale }}
               onClick={onInquire}
-              className="relative rounded-[20px] sm:rounded-[24px] overflow-hidden aspect-[16/10] bg-[#141414] border border-[#e5e2da] group cursor-pointer shadow-md"
+              className="relative rounded-[20px] sm:rounded-[24px] overflow-hidden aspect-[16/9] bg-[#141414] border border-[#e5e2da] group cursor-pointer shadow-md"
             >
               <AnimatePresence mode="wait">
                 <motion.img
@@ -298,10 +298,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.25 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4 flex flex-col justify-between h-full space-y-6 lg:py-2 px-1 sm:px-2"
+            className="lg:col-span-4 flex flex-col justify-between h-full space-y-5 lg:py-1 px-1 sm:px-2"
           >
             <h3
-              className="text-3xl sm:text-4xl xl:text-[44px] font-normal uppercase tracking-wide text-[#191817] leading-[0.98]"
+              className="text-3xl sm:text-4xl xl:text-[42px] font-normal uppercase tracking-wide text-[#191817] leading-[0.98]"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
             >
               Benefits You
@@ -331,9 +331,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="py-4 sm:py-5 first:pt-0 last:pb-0 flex items-start gap-4 group"
+                className="py-3.5 sm:py-4 first:pt-0 last:pb-0 flex items-start gap-3.5 group"
               >
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-[#f4f1ea] border border-[#e5e2da] shrink-0 shadow-xs">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-[#f4f1ea] border border-[#e5e2da] shrink-0 shadow-xs">
                   <img
                     src={benefit.thumb}
                     alt={benefit.title}
