@@ -38,8 +38,8 @@ export const ScrollManifestoSection: React.FC = () => {
           stagger: 0.04,
           scrollTrigger: {
             trigger: section,
-            start: 'top 78%',
-            end: 'bottom 42%',
+            start: 'top 82%',
+            end: 'bottom 58%',
             scrub: 0.65,
           },
         }
@@ -54,23 +54,28 @@ export const ScrollManifestoSection: React.FC = () => {
   return (
     <section
       ref={containerRef}
-      className="w-full bg-black bg-fixed text-white relative py-24 sm:py-32 md:py-40 border-y border-neutral-900 overflow-hidden select-none"
+      className="w-full bg-black bg-fixed bg-cover bg-center text-white relative py-24 sm:py-32 md:py-40 border-y border-neutral-900 overflow-hidden select-none"
       style={{
         backgroundColor: '#000000',
-        backgroundImage:
-          'radial-gradient(circle at 50% 40%, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.015) 38%, rgba(0,0,0,1) 75%), radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)',
-        backgroundSize: '100% 100%, 34px 34px',
+        backgroundImage: 'url("./assets/editorial/arch-mono.jpg")',
         backgroundAttachment: 'fixed',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center center',
       }}
       id="manifesto"
     >
+      {/* Dark architectural scrim so fixed backdrop movement stands out while keeping white text razor-sharp */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-black/78"
+        aria-hidden="true"
+      />
+
       {/* Subtle particle field behind scroll statement */}
       <ParticleField density={26} tone="light" />
 
-      {/* Subtle fixed atmospheric ambient glow */}
+      {/* Subtle ambient vignette */}
       <div
-        className="pointer-events-none absolute inset-0 bg-fixed bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(255,255,255,0.045),transparent_72%)]"
-        style={{ backgroundAttachment: 'fixed' }}
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(255,255,255,0.03),rgba(0,0,0,0.65)_75%)]"
         aria-hidden="true"
       />
 

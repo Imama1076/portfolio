@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { CASE_STUDIES } from '../data/portfolioData';
 import { CaseStudy } from '../types';
 import { ArrowUpRight, Clock, ShieldCheck, Zap, Compass, Award } from 'lucide-react';
-import { motion } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface ProductionSystemsSectionProps {
   onSelectCaseStudy: (caseStudy: CaseStudy) => void;
@@ -19,57 +22,150 @@ const TRUST_STRIP_ITEMS = [
 export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> = ({
   onSelectCaseStudy,
 }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
   const cardHeights = [
-    'h-[340px] sm:h-[430px] lg:h-[520px]',
-    'h-[300px] sm:h-[370px] lg:h-[415px]',
-    'h-[250px] sm:h-[290px] lg:h-[325px]',
+    'h-[370px] sm:h-[450px] lg:h-[520px]',
+    'h-[330px] sm:h-[395px] lg:h-[445px]',
+    'h-[270px] sm:h-[310px] lg:h-[345px]',
   ];
+
+  // Continuous scroll-scrubbed staircase & header motion (reverses cleanly on scroll up/down)
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      if (stripRef.current) {
+        gsap.fromTo(
+          stripRef.current.children,
+          { opacity: 0.25, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.08,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: stripRef.current,
+              start: 'top 92%',
+              end: 'top 62%',
+              scrub: 0.7,
+            },
+          }
+        );
+      }
+
+      if (headerRef.current) {
+        gsap.fromTo(
+          headerRef.current,
+          { opacity: 0.2, y: 32 },
+          {
+            opacity: 1,
+            y: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: headerRef.current,
+              start: 'top 90%',
+              end: 'top 58%',
+              scrub: 0.8,
+            },
+          }
+        );
+      }
+
+      const mm = gsap.matchMedia();
+      const cards = gsap.utils.toArray<HTMLElement>('.staircase-project-card');
+
+      mm.add('(min-width: 1024px)', () => {
+        cards.forEach((card, idx) => {
+          const startY = 50 + idx * 44;
+          const endY = idx === 0 ? -10 : idx === 1 ? -4 : 6;
+
+          gsap.fromTo(
+            card,
+            { opacity: 0.22, y: startY, scale: 0.94 },
+            {
+              opacity: 1,
+              y: endY,
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: gridRef.current || card,
+                start: 'top 92%',
+                end: 'center 45%',
+                scrub: 0.85,
+              },
+            }
+          );
+        });
+      });
+
+      mm.add('(max-width: 1023px)', () => {
+        cards.forEach((card) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0.25, y: 42, scale: 0.95 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                end: 'top 48%',
+                scrub: 0.75,
+              },
+            }
+          );
+        });
+      });
+    }, sectionRef);
+
+    ScrollTrigger.refresh();
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       className="w-full bg-[#0a0a0a] text-white border-b border-neutral-800 relative select-none overflow-hidden"
       id="work"
     >
-      {/* Full-Width White Centered Trust & Advisory Bar */}
-      <div className="w-full bg-white text-[#191817] border-y border-[#e5e2da] py-7 sm:py-9 lg:py-10 px-4 sm:px-8 lg:px-14">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
-          className="w-full max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-5 gap-x-4 lg:gap-0 lg:divide-x lg:divide-[#e5e2da]"
+      {/* Full-Width Minimal White Trust Strip matching clean horizontal reference bar */}
+      <div className="w-full bg-white text-[#191817] border-y border-[#e5e2da] py-5 sm:py-6 px-4 sm:px-8 lg:px-14">
+        <div
+          ref={stripRef}
+          className="w-full max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-4 gap-x-4 lg:gap-0 lg:divide-x lg:divide-[#e5e2da]"
         >
           {TRUST_STRIP_ITEMS.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.label}
-                className={`flex items-center justify-center gap-3 px-3 sm:px-5 py-1.5 text-sm sm:text-base font-sans font-semibold text-[#191817] tracking-wide ${
+                className={`flex items-center justify-center gap-2.5 px-3 sm:px-5 py-1 text-xs sm:text-sm font-sans font-medium text-[#191817] tracking-wide ${
                   idx === TRUST_STRIP_ITEMS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
                 }`}
               >
-                <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f4f1ea] border border-[#e5e2da] flex items-center justify-center shrink-0">
-                  <Icon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#191817]" />
-                </span>
+                <Icon className="w-4 h-4 sm:w-[17px] sm:h-[17px] text-[#191817] shrink-0 stroke-[1.75]" />
                 <span className="leading-tight text-left">{item.label}</span>
               </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
 
-      {/* Black Featured Projects Showcase */}
-      <div className="w-full px-5 sm:px-10 md:px-14 lg:px-20 xl:px-24 py-14 sm:py-20 md:py-24 space-y-10 sm:space-y-14">
-        {/* Upper Split Row: Large Clean "Featured Projects" Heading Left + Bold Headline Right */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-neutral-800/80 pb-8 sm:pb-10"
+      {/* Black Featured Projects Staircase Showcase */}
+      <div className="w-full px-5 sm:px-10 md:px-14 lg:px-20 xl:px-24 py-14 sm:py-20 md:py-24 space-y-10 sm:space-y-12">
+        {/* Upper Split Row: Prominent "Featured Projects" Left + Stacked Headline Right */}
+        <div
+          ref={headerRef}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end"
         >
-          {/* Left: Clean Prominent "Featured Projects" Display Title */}
-          <div className="text-left">
+          <div className="lg:col-span-5 text-left">
             <h2
               className="text-4xl sm:text-6xl md:text-7xl font-light uppercase tracking-wide text-white leading-none"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 300 }}
@@ -78,37 +174,38 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
             </h2>
           </div>
 
-          {/* Right: Bold Condensed Statement */}
-          <div className="text-left lg:text-right">
+          <div className="lg:col-span-7 text-left lg:text-right">
             <p
-              className="text-2xl sm:text-4xl md:text-5xl font-normal uppercase tracking-wide text-white leading-[0.98]"
+              className="text-3xl sm:text-5xl md:text-6xl xl:text-[62px] font-normal uppercase tracking-wide text-white leading-[0.95]"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
             >
-              CRAFTED TO ELEVATE{' '}
+              OUR WEBSITES ARE
+              <br />
+              CRAFTED TO ELEVATE
+              <br />
               <span className="text-neutral-400">YOUR DIGITAL BRAND</span>
             </p>
           </div>
-        </motion.div>
+        </div>
 
-        {/* 3-Column Stepped Descending Cards (Large -> Medium -> Small, Strictly the 3 Featured Projects) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start pt-2">
+        {/* 3-Column Staircase Descending Cards (Step 1 High -> Step 2 Mid -> Step 3 Lower Right) */}
+        <div
+          ref={gridRef}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start pt-2 pb-4"
+        >
           {CASE_STUDIES.map((study, idx) => {
             const heightClass = cardHeights[idx] || cardHeights[0];
 
             return (
               <div
                 key={study.id}
-                className={`flex flex-col ${
-                  idx === 1 ? 'lg:mt-14' : idx === 2 ? 'lg:mt-28 md:col-span-2 lg:col-span-1' : ''
+                className={`staircase-project-card flex flex-col will-change-transform ${
+                  idx === 1 ? 'lg:mt-16' : idx === 2 ? 'lg:mt-40 md:col-span-2 lg:col-span-1' : 'lg:mt-0'
                 }`}
               >
-                <motion.article
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.15 }}
-                  transition={{ duration: 0.55, delay: idx * 0.08 }}
+                <article
                   onClick={() => onSelectCaseStudy(study)}
-                  className="group cursor-pointer rounded-2xl overflow-hidden bg-[#141414] border border-neutral-800 hover:border-white/50 transition-all duration-300 shadow-2xl relative flex flex-col"
+                  className="group cursor-pointer rounded-2xl overflow-hidden bg-[#141414] border border-neutral-800 hover:border-white/50 transition-all duration-300 shadow-2xl relative flex flex-col hover:-translate-y-1"
                 >
                   {/* Media Frame with Descending Heights & Full Uncropped Video */}
                   <div className={`relative w-full overflow-hidden bg-black ${heightClass}`}>
@@ -179,7 +276,7 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
                       </div>
                     </div>
                   </div>
-                </motion.article>
+                </article>
               </div>
             );
           })}

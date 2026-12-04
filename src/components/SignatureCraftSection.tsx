@@ -148,21 +148,15 @@ export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
             </p>
           </div>
 
-          {/* Animated Scroll-Triggered Studio Metrics Counter */}
-          <div className="w-full max-w-[360px] rounded-2xl bg-white/95 backdrop-blur-md border border-[#d6d2c4] p-4 sm:p-5 shadow-xl space-y-3">
-            <div className="flex items-center justify-between border-b border-[#ece8df] pb-2">
-              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#7a776f]">
-                Delivery Metrics
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#191817]">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-                Live Record
-              </span>
-            </div>
-            <div className="grid grid-cols-3 gap-3 pt-0.5">
-              <CountUpMetric target={7} suffix="+" label="Projects" delay={0.05} />
-              <CountUpMetric target={100} suffix="%" label="Responsive" delay={0.15} />
-              <CountUpMetric target={24} suffix="h" label="Turnaround" delay={0.25} />
+          {/* Animated Scroll-Triggered Studio Metrics Counter (No header bar, 100% Responsive & 24h Turnaround) */}
+          <div className="w-full max-w-[300px] rounded-2xl bg-white/95 backdrop-blur-md border border-[#d6d2c4] px-5 py-4 sm:py-5 shadow-xl">
+            <div className="grid grid-cols-2 divide-x divide-[#e5e2da]">
+              <div className="pr-4 flex justify-center lg:justify-start">
+                <CountUpMetric target={100} suffix="%" label="Responsive" delay={0.08} />
+              </div>
+              <div className="pl-5 flex justify-center lg:justify-start">
+                <CountUpMetric target={24} suffix="h" label="Turnaround" delay={0.18} />
+              </div>
             </div>
           </div>
         </motion.div>

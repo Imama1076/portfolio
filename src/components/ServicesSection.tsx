@@ -161,9 +161,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
             </div>
           </div>
 
-          {/* UPPER DARK BAND: Lifted "BUILT FOR SPEED &" + Upper-Right Subtext & Pills cleanly above cutout seam */}
-          <div className="relative z-10 px-5 sm:px-10 md:px-14 pt-8 sm:pt-12 md:pt-14 lg:pt-10 pb-4 sm:pb-6 lg:pb-16 mt-2 sm:mt-4 lg:mt-6 mb-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-7 order-2 lg:order-1 pt-1 lg:pt-2">
+          {/* UPPER DARK BAND: Line 1 settled at center-low left + Subtext & Pills lowered over the laptop area */}
+          <div className="relative z-10 px-5 sm:px-10 md:px-14 pt-10 sm:pt-16 lg:pt-28 pb-6 sm:pb-8 lg:pb-8 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-7 order-2 lg:order-1 pb-2 lg:pb-4">
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${activePill.id}-l1`}
@@ -179,7 +179,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
               </AnimatePresence>
             </div>
 
-            <div className="lg:col-span-5 order-1 lg:order-2 space-y-3.5 lg:pt-1">
+            <div className="lg:col-span-5 order-1 lg:order-2 space-y-3.5 lg:pt-10 lg:pb-2">
               <p className="text-xs sm:text-sm text-neutral-200 max-w-md leading-relaxed font-sans drop-shadow">
                 {activePill.subtext}
               </p>
@@ -205,7 +205,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
             </div>
           </div>
 
-          {/* LOWER L-SHAPED CUTOUT ROW: "SEAMLESS CONTROL" shifted upward & slightly centered-right */}
+          {/* LOWER L-SHAPED CUTOUT ROW: Line 2 positioned cleanly directly below pills */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* Bottom-Left White Cutout Card */}
             <div className="lg:col-span-4 relative bg-white text-[#191817] rounded-2xl lg:rounded-none lg:rounded-tr-[28px] m-3 lg:m-0 pt-5 px-5 sm:px-6 lg:pr-6 pb-4 lg:pb-2 lg:pl-3 flex flex-col justify-between gap-4 order-2 lg:order-1">
@@ -259,8 +259,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
               </motion.div>
             </div>
 
-            {/* Bottom-Right Dark Extension: Line 2 shifted cleanly higher & center-right toward the pills */}
-            <div className="lg:col-span-8 px-5 sm:px-10 md:px-10 pt-0 pb-4 sm:pb-6 lg:pt-0 lg:pb-24 lg:-mt-10 lg:pl-20 xl:pl-28 flex items-start justify-start text-left order-1 lg:order-2">
+            {/* Bottom-Right Dark Extension: Line 2 tucked below description & pills */}
+            <div className="lg:col-span-8 px-5 sm:px-10 md:px-10 pt-0 pb-6 sm:pb-8 lg:pt-2 lg:pb-16 lg:pl-16 xl:pl-24 flex items-start justify-start text-left order-1 lg:order-2">
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${activePill.id}-l2`}
