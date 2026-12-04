@@ -28,9 +28,9 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
   const gridRef = useRef<HTMLDivElement>(null);
 
   const cardHeights = [
-    'h-[320px] sm:h-[360px] lg:h-[390px]',
-    'h-[320px] sm:h-[360px] lg:h-[390px]',
-    'h-[320px] sm:h-[360px] lg:h-[390px]',
+    'h-[400px] sm:h-[440px] lg:h-[480px]',
+    'h-[400px] sm:h-[440px] lg:h-[480px]',
+    'h-[400px] sm:h-[440px] lg:h-[480px]',
   ];
 
   // Continuous scroll-scrubbed staircase & header motion (uniform heights, descending stair offsets)
@@ -187,10 +187,10 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
           </div>
         </div>
 
-        {/* 3-Column Uniform-Height Staircase Cards (Equal heights, clean descending step offsets) */}
+        {/* 3-Column Uniform Tall Staircase Cards matching red portrait step layout */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start pt-2 pb-10 lg:pb-16"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start pt-2 pb-14 lg:pb-20"
         >
           {CASE_STUDIES.map((study, idx) => {
             const heightClass = cardHeights[idx] || cardHeights[0];
@@ -199,7 +199,7 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
               <div
                 key={study.id}
                 className={`staircase-project-card flex flex-col will-change-transform ${
-                  idx === 1 ? 'lg:mt-12' : idx === 2 ? 'lg:mt-24 md:col-span-2 lg:col-span-1' : 'lg:mt-0'
+                  idx === 1 ? 'lg:mt-20' : idx === 2 ? 'lg:mt-40 md:col-span-2 lg:col-span-1' : 'lg:mt-0'
                 }`}
               >
                 <article

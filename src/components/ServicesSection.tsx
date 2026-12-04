@@ -94,8 +94,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
       className="w-full bg-white border-b border-[#e5e2da] select-none overflow-hidden"
     >
       <div className="w-full px-3 sm:px-5 md:px-6 pt-3 sm:pt-4 pb-16 sm:pb-20">
-        {/* TOP BENTO BANNER (Taller Dark Rounded Card aligned down to the red marker line) */}
-        <div className="relative rounded-[24px] sm:rounded-[28px] bg-[#141414] text-white overflow-hidden lg:min-h-[560px] xl:min-h-[600px] flex flex-col justify-between">
+        {/* TOP BENTO BANNER (Extra height per user markup) */}
+        <div className="relative rounded-[24px] sm:rounded-[28px] bg-[#141414] text-white overflow-hidden lg:min-h-[640px] xl:min-h-[690px] flex flex-col justify-between">
           <ParticleField density={34} tone="light" scrollSync />
 
           {/* Centered 3D Studio Backdrop */}
@@ -162,7 +162,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
           </div>
 
           {/* MIDDLE BAND: Line 1 on Left aligned side-by-side with Subtext & Pills on Right */}
-          <div className="relative z-10 px-5 sm:px-8 md:px-10 pt-14 sm:pt-20 lg:pt-28 pb-5 sm:pb-6 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-end">
+          <div className="relative z-10 px-5 sm:px-8 md:px-10 pt-16 sm:pt-24 lg:pt-36 pb-6 sm:pb-8 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-end">
             <div className="lg:col-span-6 order-2 lg:order-1">
               <AnimatePresence mode="wait">
                 <motion.h2
@@ -245,7 +245,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
             </div>
 
             {/* Bottom-Right Dark Extension: Giant Line 2 Right Beside Cutout & Directly Under Pills */}
-            <div className="lg:col-span-8 px-5 sm:px-8 md:px-10 pt-0 pb-6 sm:pb-8 lg:pt-3 lg:pb-14 lg:pl-6 flex items-end justify-start text-left order-1 lg:order-2">
+            <div className="lg:col-span-8 px-5 sm:px-8 md:px-10 pt-0 pb-6 sm:pb-10 lg:pt-4 lg:pb-16 lg:pl-6 flex items-end justify-start text-left order-1 lg:order-2">
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${activePill.id}-l2`}
