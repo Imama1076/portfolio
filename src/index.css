@@ -32,6 +32,7 @@
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-50%, 0, 0);
   }
@@ -41,6 +42,7 @@
   from {
     transform: translate3d(-50%, 0, 0);
   }
+
   to {
     transform: translate3d(0, 0, 0);
   }
@@ -61,24 +63,46 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+
   .animate-marquee-slow:hover,
   .animate-marquee-slow-reverse:hover {
     animation-play-state: paused;
   }
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   background-color: #fbf9f5;
   color: #191817;
   font-family: "Plus Jakarta Sans", sans-serif;
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@keyframes subtle-pulse-line {
+
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-line {
+  animation: subtle-pulse-line 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-origin: top;
 }
 
 /* Lenis Smooth Scroll Recommended Styles */
-html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
 

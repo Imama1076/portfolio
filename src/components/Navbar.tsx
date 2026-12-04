@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { getLenis } from '../hooks/useSmoothScroll';
 
@@ -35,6 +35,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
     }
   };
 
+  const navItems = [
+    { id: 'hero', label: 'HOME' },
+    { id: 'intro', label: 'ABOUT' },
+    { id: 'work', label: 'PROJECTS' },
+    { id: 'services', label: 'SERVICES' },
+  ];
+
   return (
     <motion.header
       initial={{ y: -20, opacity: 0 }}
@@ -42,30 +49,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-black/95 backdrop-blur-md border-b border-neutral-900 py-3.5 sm:py-4 shadow-2xl'
-          : 'bg-transparent py-5 sm:py-6 md:py-8'
+          ? 'bg-black border-b border-neutral-900 py-3.5 sm:py-4 shadow-2xl'
+          : 'bg-transparent py-5 sm:py-6 md:py-7'
       }`}
     >
-      <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 flex items-center justify-between">
-        {/* Brand Wordmark: AMAMA FAYYAZ */}
+      <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24 flex items-center justify-between gap-4">
+        {/* Brand Wordmark */}
         <a
           href="#hero"
           onClick={(e) => handleLinkClick(e, 'hero')}
-          className="flex items-center text-xl sm:text-2xl md:text-[26px] font-normal uppercase tracking-tight transition-transform duration-200 hover:scale-[1.02] select-none"
+          className="flex items-center text-xl sm:text-2xl md:text-[26px] font-normal uppercase tracking-tight transition-transform duration-200 hover:scale-[1.02] select-none shrink-0"
           style={{ fontFamily: '"Bebas Neue", "Antonio", "Oswald", sans-serif' }}
         >
           <span className="text-white">AMAMA</span>
           <span className="text-neutral-400 ml-1.5">FAYYAZ</span>
         </a>
 
-        {/* Center / Right Desktop Navigation Links: HOME, PROJECTS, ABOUT, CONTACT */}
+        {/* Clean Minimal Desktop Links (No glass pill container) */}
         <nav className="hidden md:flex items-center gap-8 lg:gap-12">
-          {[
-            { id: 'hero', label: 'HOME' },
-            { id: 'work', label: 'PROJECTS' },
-            { id: 'intro', label: 'ABOUT' },
-            { id: 'contact', label: 'CONTACT' },
-          ].map((item) => (
+          {navItems.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
@@ -77,6 +79,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             </a>
           ))}
         </nav>
+
+        {/* Right CTA matching theme font (clean sans-serif, not mono) */}
+        <div className="hidden md:flex items-center shrink-0">
+          <a
+            href="#contact"
+            onClick={(e) => handleLinkClick(e, 'contact')}
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-[#191817] hover:bg-neutral-200 font-sans text-xs font-semibold uppercase tracking-[0.18em] transition-all duration-200 shadow-lg hover:scale-[1.03] active:scale-95 cursor-pointer group"
+          >
+            <span>Hire Me</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </div>
 
         {/* Mobile Menu Trigger Button */}
         <button
@@ -96,20 +110,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-black/98 border-b border-neutral-800 px-6 py-6 space-y-4 overflow-hidden shadow-2xl"
+            className="md:hidden bg-black border-b border-neutral-800 px-6 py-6 space-y-4 overflow-hidden shadow-2xl mt-2"
           >
-            <div className="flex flex-col gap-4">
-              {[
-                { id: 'hero', label: 'HOME' },
-                { id: 'work', label: 'PROJECTS' },
-                { id: 'intro', label: 'ABOUT' },
-                { id: 'contact', label: 'CONTACT' },
-              ].map((item) => (
+            <div className="flex flex-col gap-3">
+              {[...navItems, { id: 'contact', label: 'HIRE ME' }].map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => handleLinkClick(e, item.id)}
-                  className="text-sm font-semibold uppercase tracking-wider text-neutral-300 hover:text-white py-1 transition-colors"
+                  className="text-sm font-semibold uppercase tracking-wider text-neutral-300 hover:text-white py-1.5 transition-colors"
                 >
                   {item.label}
                 </a>

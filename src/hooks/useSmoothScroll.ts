@@ -13,21 +13,18 @@ export const useSmoothScroll = () => {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // Only enable on fine pointer / desktop or capable devices
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
+      lerp: 0.085,
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
+      syncTouch: false,
     });
 
     lenisRef.current = lenis;
     globalLenis = lenis;
 
-    // Connect Lenis to GSAP ScrollTrigger
+    // Keep GSAP ScrollTrigger perfectly in sync with Lenis
     lenis.on('scroll', ScrollTrigger.update);
 
     const updateTicker = (time: number) => {
@@ -37,7 +34,17 @@ export const useSmoothScroll = () => {
     gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(0);
 
+    // Refresh ScrollTrigger measurements once layout and media settle
+    const refreshTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 350);
+
+    const handleResize = () => ScrollTrigger.refresh();
+    window.addEventListener('resize', handleResize);
+
     return () => {
+      window.clearTimeout(refreshTimer);
+      window.removeEventListener('resize', handleResize);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
       globalLenis = null;

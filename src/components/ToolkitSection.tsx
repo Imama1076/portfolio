@@ -1,26 +1,26 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { motion } from 'motion/react';
 
 export const ToolkitSection: React.FC = () => {
   const qualitiesRow1 = [
     'CUSTOM WORDPRESS',
+    'ELEMENTOR PRO BUILDS',
+    'WOOCOMMERCE STORES',
     'SUB-SECOND SPEED',
     'RESPONSIVE DESIGN',
-    'WOOCOMMERCE SCALING',
     'SEO & CORE WEB VITALS',
     'PIXEL-PERFECT DESIGN',
     'HIGH CONVERSION RATE',
-    '100% RELIABILITY',
   ];
 
   const qualitiesRow2 = [
-    'CLIENT-FOCUSED DEDICATION',
-    'MODERN FRONTEND',
+    'ONLINE STORES',
+    'BUSINESS WEBSITES',
+    'HTML • CSS • JAVASCRIPT',
+    'PHP • LARAVEL • MYSQL',
     'CLEAN MODULAR CODE',
-    'CLEAN CODE & FAST UX',
-    'RAPID TURNAROUND',
-    'MOBILE-FIRST RESPONSIVE',
-    'MEASURABLE BUSINESS IMPACT',
+    'MOBILE-FIRST UX',
+    'FAST TURNAROUND',
     'DEDICATED QUALITY',
   ];
 
@@ -35,9 +35,15 @@ export const ToolkitSection: React.FC = () => {
         aria-hidden="true"
       />
 
-      <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-8 md:px-12 lg:px-16 xl:px-20 relative z-10">
-        {/* Top Header Statement matching reference image typography */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12 sm:mb-16 md:mb-24">
+      <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24 relative z-10">
+        {/* Top Header Statement */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12 sm:mb-16 md:mb-24"
+        >
           <div className="lg:col-span-8 space-y-4 text-left">
             <h2
               className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light uppercase tracking-wide text-white leading-[1.15] sm:leading-[1.12] md:leading-[1.08]"
@@ -45,7 +51,7 @@ export const ToolkitSection: React.FC = () => {
             >
               Code. Design. Speed.
               <br />
-              <span className="text-neutral-400">WordPress &amp; Full-Stack.</span>
+              <span className="text-neutral-400">WordPress &amp; eCommerce.</span>
               <br />
               &amp; Real Results.
             </h2>
@@ -56,15 +62,13 @@ export const ToolkitSection: React.FC = () => {
               &ldquo;Crafted with precision, sleek modern design, and optimized performance to elevate your brand and deliver real results.&rdquo;
             </p>
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Tilted Ticker Ribbons with White Ribbon above and visible gap */}
+      {/* Tilted Ticker Ribbons */}
       <div className="relative py-12 md:py-16 my-4 overflow-hidden w-full space-y-6 sm:space-y-8">
-        {/* Ribbon 1: Angled White Ribbon on Top with Black Text and Black Dots */}
-        <div
-          className="w-[120%] -ml-[10%] rotate-[1.2deg] sm:rotate-[1deg] bg-white text-black py-4 sm:py-5 shadow-2xl relative z-20 flex items-center overflow-hidden border-y border-neutral-300"
-        >
+        {/* Ribbon 1: Angled White Ribbon */}
+        <div className="w-[120%] -ml-[10%] rotate-[1.2deg] sm:rotate-[1deg] bg-white text-black py-4 sm:py-5 shadow-2xl relative z-20 flex items-center overflow-hidden border-y border-neutral-300">
           <div className="animate-marquee-slow flex items-center whitespace-nowrap">
             {[...qualitiesRow1, ...qualitiesRow1, ...qualitiesRow1, ...qualitiesRow1].map((quality, idx) => (
               <div key={`r1-${idx}`} className="flex items-center">
@@ -77,10 +81,8 @@ export const ToolkitSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Ribbon 2: Dark Charcoal Ribbon Below with White Text & White Dots */}
-        <div
-          className="w-[120%] -ml-[10%] rotate-[-1.5deg] sm:rotate-[-1.2deg] bg-[#141414] text-white py-4 sm:py-5 shadow-2xl relative z-10 flex items-center overflow-hidden border-y border-neutral-700"
-        >
+        {/* Ribbon 2: Dark Charcoal Ribbon */}
+        <div className="w-[120%] -ml-[10%] rotate-[-1.5deg] sm:rotate-[-1.2deg] bg-[#141414] text-white py-4 sm:py-5 shadow-2xl relative z-10 flex items-center overflow-hidden border-y border-neutral-700">
           <div className="animate-marquee-slow-reverse flex items-center whitespace-nowrap">
             {[...qualitiesRow2, ...qualitiesRow2, ...qualitiesRow2, ...qualitiesRow2].map((quality, idx) => (
               <div key={`r2-${idx}`} className="flex items-center">

@@ -19,11 +19,17 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
   };
 
   return (
-    <section className="w-full bg-[#fbf9f5] border-b border-[#e5e2da] py-16 sm:py-20 md:py-28 select-none" id="more-projects">
-      <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+    <section className="w-full bg-white border-b border-[#e5e2da] py-16 sm:py-20 md:py-28 select-none" id="more-projects">
+      <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 md:mb-16 gap-4 sm:gap-6">
-          <div>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 md:mb-14 pb-6 border-b border-[#e5e2da] gap-4 sm:gap-6"
+        >
+          <div className="space-y-2.5">
             <h2
               className="text-4xl sm:text-6xl md:text-7xl font-light uppercase tracking-wide text-[#191817] leading-none"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 300 }}
@@ -51,7 +57,7 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
               <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Horizontal Scrolling Card Track: Fully responsive card width */}
         <div
@@ -64,8 +70,8 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
               key={project.id}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.7, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               onClick={() => onSelectProject(project)}
               className="w-[85vw] max-w-[340px] sm:w-[380px] sm:max-w-[420px] md:w-[450px] snap-start flex-shrink-0 bg-[#f8f6f1] border border-[#e5e2da] hover:border-[#191817] transition-all duration-300 rounded-2xl flex flex-col justify-between p-5 sm:p-7 shadow-xs hover:shadow-xl group text-left hover:-translate-y-1 cursor-pointer"
             >
@@ -125,8 +131,8 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
                             }
                           }}
                           src={project.videoUrl}
-                          poster="/assets/coverimage.webp"
-                          preload="auto"
+                          poster={project.imageUrl}
+                          preload="metadata"
                           autoPlay
                           loop
                           muted
@@ -147,7 +153,7 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
                         <img
                           src={project.imageUrl}
                           alt={project.imageAlt || project.title}
-                          loading="eager"
+                          loading="lazy"
                           decoding="async"
                           className={`w-full ${
                             project.mockupType === 'wordpress'

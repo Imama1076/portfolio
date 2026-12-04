@@ -58,11 +58,11 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="w-full bg-black text-white relative select-none pt-20 sm:pt-28 pb-10" id="footer">
+    <footer className="w-full bg-black text-white border-t border-neutral-800/80 relative select-none pt-20 sm:pt-28 pb-10" id="footer">
       {/* Anchor for Contact navigation */}
       <div id="contact" className="absolute top-0 left-0" />
 
-      <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+      <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24">
         {/* Main High-Impact Call-To-Action Block */}
         <div className="text-center max-w-5xl mx-auto flex flex-col items-center justify-center space-y-6 sm:space-y-8 pb-16 sm:pb-24 md:pb-28">
           {/* Big Headline in Clean Condensed Typography */}
@@ -111,8 +111,9 @@ export const Footer: React.FC = () => {
           <nav className="flex flex-wrap items-center justify-center gap-5 sm:gap-8 text-neutral-400">
             {[
               { id: 'hero', label: 'HOME' },
-              { id: 'work', label: 'PROJECTS' },
               { id: 'intro', label: 'ABOUT' },
+              { id: 'work', label: 'PROJECTS' },
+              { id: 'services', label: 'SERVICES' },
               { id: 'contact', label: 'CONTACT' },
             ].map((link) => (
               <a

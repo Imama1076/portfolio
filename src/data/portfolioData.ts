@@ -10,7 +10,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: 'Founder & Web Developer',
     coreStack: 'WordPress | Elementor',
     backendExecution: 'eCommerce & Business Management',
-    imageUrl: '/assets/spendaura.webp',
+    imageUrl: './assets/spendaura.webp',
     imageAlt: 'Spendaura WordPress & Elementor eCommerce Website',
     leadParagraph: 'Founded and ran Spendaura, a WordPress and WooCommerce store, building the site with Elementor and managing it day to day. After about a year I sold it to a local vendor. It gave me hands-on experience in web development and running a real online business.',
     subheading: '',
@@ -62,7 +62,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: 'Lead Developer',
     coreStack: 'AI-Assisted Development | Academic Planning',
     backendExecution: 'GPA/CGPA Tracking & Study Scheduling',
-    imageUrl: '/assets/gradora.webp',
+    imageUrl: './assets/gradora.webp',
     imageAlt: 'Gradora Student Academic Planning & Productivity App',
     leadParagraph: 'Designing and building a student academic planner app for GPA/CGPA tracking, semester management and study scheduling. I build it with Google Antigravity and Google AI Studio, define the features myself, test every flow and fix what breaks.',
     subheading: '',
@@ -119,9 +119,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: 'Lead Backend & Full-Stack Developer',
     coreStack: 'Laravel | MySQL | Bootstrap 5',
     backendExecution: 'Laravel MVC Architecture',
-    imageUrl: '/assets/foodnexus_thumb.jpg',
+    imageUrl: './assets/foodnexus_thumb.jpg',
     imageAlt: 'FoodNexus Food Delivery Web Application',
-    videoUrl: '/assets/foodnexus_video.mp4',
+    videoUrl: './assets/foodnexus_video.mp4',
     leadParagraph: 'Developed as my final-year project, FoodNexus is a food delivery web application featuring food search, filtering, user authentication, and admin management using Laravel MVC architecture.',
     subheading: '',
     subParagraph: '',
@@ -307,9 +307,9 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
     stack: ['Google Antigravity', 'Google AI Studio'],
     highlightColor: '#191817',
     mockupType: 'breaksy',
-    imageUrl: '/assets/coverimage.webp',
+    imageUrl: './assets/coverimage.webp',
     imageAlt: 'Breaksy Productivity & Habit Interruption App',
-    videoUrl: '/assets/project_video.mp4',
+    videoUrl: './assets/project_video.mp4',
     modalData: {
       title: 'BREAKSY — Focus & Habit App Landing Page',
       subtitle: 'Productivity Application • Interactive Live Walkthrough',
@@ -340,6 +340,47 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
     }
   },
   {
+    id: 'elementor-portfolio',
+    title: 'UI/UX Designer Portfolio',
+    category: 'WordPress & Elementor',
+    year: '2025',
+    tagline: 'Custom portfolio website built with WordPress and Elementor.',
+    description: 'A bespoke portfolio website crafted using WordPress and Elementor, featuring animated experience counters, interactive service accordions, a project showcase grid, client testimonials, and a custom quote inquiry form.',
+    stackHeading: 'Core Technologies:',
+    stack: ['WordPress', 'Elementor', 'Custom CSS'],
+    highlightColor: '#191817',
+    mockupType: 'wordpress',
+    videoUrl: './assets/new2%20(online-video-cutter.com).mp4',
+    modalData: {
+      title: 'UI/UX Designer Portfolio — WordPress & Elementor',
+      subtitle: 'WordPress & Elementor • Interactive Live Walkthrough',
+      description: 'A custom-designed portfolio website built with WordPress and Elementor to showcase a Visual UI/UX designer’s work, services, client trust, and project quote intake.',
+      features: [
+        {
+          title: 'Custom Elementor Hero & Animated Counters',
+          detail: 'Built a bold typographic hero layout with a centerpiece visual and live-incrementing counters for experience, satisfied clients, and completed projects.'
+        },
+        {
+          title: 'Interactive Services Accordion & Project Grid',
+          detail: 'Structured expandable "What I Offer" UI/UX service rows alongside a three-column project showcase and an upcoming case studies section.'
+        },
+        {
+          title: 'Testimonials & Custom Quote Request Form',
+          detail: 'Integrated client logos, testimonial highlight, scannable contact QR code, and a multi-field project quote form with file attachment support.'
+        }
+      ],
+      architectureNotes: [
+        'Modular Elementor section templates with consistent typography and spacing tokens for easy content updates.',
+        'Responsive layout across desktop and mobile viewports with smooth scroll navigation.'
+      ],
+      metricsBreakdown: [
+        { label: 'Platform', stat: 'WordPress CMS' },
+        { label: 'Page Builder', stat: 'Elementor' },
+        { label: 'Project Type', stat: 'Portfolio Website' }
+      ]
+    }
+  },
+  {
     id: 'kallisto-wp',
     title: 'eCommerce Sneaker Store',
     category: 'WordPress CMS & eCommerce',
@@ -350,7 +391,7 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
     stack: ['WordPress', 'Elementor', 'WooCommerce'],
     highlightColor: '#dbd7cd',
     mockupType: 'wordpress',
-    imageUrl: '/assets/wordpress.webp',
+    imageUrl: './assets/wordpress.webp',
     imageAlt: 'eCommerce Sneaker Store WordPress Platform',
     modalData: {
       title: 'eCommerce Sneaker Store — Custom WordPress Platform',
@@ -392,12 +433,12 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
     stack: ['HTML5', 'CSS3', 'Vanilla JavaScript', 'OpenWeatherMap API'],
     highlightColor: '#38bdf8',
     mockupType: 'weather',
-    imageUrl: '/assets/weather_preview1.webp',
+    imageUrl: './assets/weather_preview1.webp',
     imageAlt: 'Dynamic Weather Web App using OpenWeather API',
     galleryImages: [
-      '/assets/weather_preview1.webp',
-      '/assets/weather_preview2.webp',
-      '/assets/weather_preview3.webp'
+      './assets/weather_preview1.webp',
+      './assets/weather_preview2.webp',
+      './assets/weather_preview3.webp'
     ],
     modalData: {
       title: 'Weather App — Real-Time Meteorological Application',
@@ -438,24 +479,24 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
 
 export const ENGAGEMENT_MODELS: EngagementModel[] = [
   {
-    title: 'Turnkey WordPress & WooCommerce Flagship',
-    tag: 'eCommerce & CMS',
-    description: 'Complete build from custom design to high-converting payment setup, Elementor layout, and sub-second speed optimization.'
+    title: 'WordPress & Elementor Business Websites',
+    tag: 'CMS & Custom Design',
+    description: 'Bespoke corporate, agency, and portfolio websites crafted in WordPress and Elementor — structured with clean visual hierarchy, responsive layouts, and effortless client editing.'
   },
   {
-    title: 'Laravel Backend & Full-Stack Web App',
-    tag: 'Web Application',
-    description: 'Custom MVC applications, relational database design, role-based access control, REST APIs, and administrative control panels.'
+    title: 'WooCommerce Online Stores',
+    tag: 'eCommerce Storefronts',
+    description: 'Complete eCommerce builds from product catalog organization and Elementor shop templates to streamlined checkout funnels, payment routing, and conversion optimization.'
   },
   {
-    title: 'Speed & Architecture Audit',
-    tag: 'Performance Tuning',
-    description: 'Deep diagnostic audit covering database query optimization, Core Web Vitals, server caching, and code cleanup.'
+    title: 'Speed, SEO & Website Optimization',
+    tag: 'Performance & Care',
+    description: 'Focused optimization covering Core Web Vitals, image compression, caching setup, mobile responsiveness, and plugin cleanup to keep WordPress sites fast and reliable.'
   },
   {
-    title: 'Technical Advisory & Development Retainer',
-    tag: 'Ongoing Support',
-    description: 'Dedicated monthly engineering hours for feature rollouts, bug resolution, infrastructure updates, and security.'
+    title: 'Custom Web Apps & Frontend Engineering',
+    tag: 'HTML, CSS, JS • PHP & Laravel',
+    description: 'Interactive web interfaces built with HTML, CSS, and JavaScript, backed by structured PHP, Laravel, and MySQL systems when a project requires custom application logic.'
   }
 ];
 
