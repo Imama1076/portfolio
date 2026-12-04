@@ -7,7 +7,6 @@ import React, { useState, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { NarrativeSection } from './components/NarrativeSection';
-import { SignatureCraftSection } from './components/SignatureCraftSection';
 import { ProductionSystemsSection } from './components/ProductionSystemsSection';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -15,24 +14,27 @@ import { useSmoothScroll, getLenis } from './hooks/useSmoothScroll';
 import { CASE_STUDIES } from './data/portfolioData';
 import { CaseStudy, SecondaryProject } from './types';
 
-// Lazy-loaded below-the-fold sections for faster initial load & smooth performance
-const TechStackSection = lazy(() =>
-  import('./components/TechStackSection').then((m) => ({ default: m.TechStackSection }))
+// Lazy-loaded below-the-fold sections for fast initial load & smooth performance
+const ScrollManifestoSection = lazy(() =>
+  import('./components/ScrollManifestoSection').then((m) => ({ default: m.ScrollManifestoSection }))
 );
 const MoreProjectsSection = lazy(() =>
   import('./components/MoreProjectsSection').then((m) => ({ default: m.MoreProjectsSection }))
 );
-const ScrollManifestoSection = lazy(() =>
-  import('./components/ScrollManifestoSection').then((m) => ({ default: m.ScrollManifestoSection }))
+const SignatureCraftSection = lazy(() =>
+  import('./components/SignatureCraftSection').then((m) => ({ default: m.SignatureCraftSection }))
 );
-const SpecialtyShowcaseSection = lazy(() =>
-  import('./components/SpecialtyShowcaseSection').then((m) => ({ default: m.SpecialtyShowcaseSection }))
+const TechStackSection = lazy(() =>
+  import('./components/TechStackSection').then((m) => ({ default: m.TechStackSection }))
 );
 const ServicesSection = lazy(() =>
   import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
 );
 const ToolkitSection = lazy(() =>
   import('./components/ToolkitSection').then((m) => ({ default: m.ToolkitSection }))
+);
+const SpecialtyShowcaseSection = lazy(() =>
+  import('./components/SpecialtyShowcaseSection').then((m) => ({ default: m.SpecialtyShowcaseSection }))
 );
 const Footer = lazy(() =>
   import('./components/Footer').then((m) => ({ default: m.Footer }))
@@ -65,33 +67,32 @@ export default function App() {
       {/* Top Header Navigation */}
       <Navbar onNavigate={scrollToSection} />
 
-      {/* Fixed Hero Curtain Container (dvh ensures smooth fixed curtain on mobile & desktop) */}
+      {/* Fixed Hero Curtain Container */}
       <div id="hero" className="relative w-full h-[100dvh] min-h-screen">
         <div className="fixed top-0 left-0 w-full h-[100dvh] min-h-screen z-0">
           <Hero onExploreClick={() => scrollToSection('intro')} />
         </div>
       </div>
 
-      {/* Main Content Sections: Logical UX Conversion Flow + Strict Black & White Alternation */}
+      {/* Main Content Sections: Strict Black & White Alternation */}
       <main className="relative z-10 w-full bg-white flex-grow shadow-[0_-25px_60px_rgba(0,0,0,0.5)]">
-        {/* 01 [WHITE] About Me + AF Brand Identity */}
+        {/* 01 [WHITE] About Me + Giant AF Logo Behind Skills Card */}
         <NarrativeSection />
 
-        {/* Progressive Lazy-Loaded Sections in Optimal Client & Recruiter Order */}
         <Suspense fallback={<div className="w-full py-24 bg-black" />}>
           {/* 02 [BLACK] Letter-by-Letter Promise Statement */}
           <ScrollManifestoSection />
+
+          {/* 03 [WHITE] More Projects (Horizontal Carousel + Video Demos) */}
+          <MoreProjectsSection onSelectProject={setSelectedProject} />
         </Suspense>
 
-        {/* 03 [WHITE] Featured Projects (Sticky Stacking Case Studies — Immediate Proof) */}
+        {/* 04 [BLACK] Featured Projects (Image 2 Staggered Grid + Top Trust Strip) */}
         <ProductionSystemsSection onSelectCaseStudy={setSelectedProject} />
 
-        {/* 04 [BLACK] Signature Craft Showcase (Scroll-Synced Particles & Large Visual) */}
-        <SignatureCraftSection onExploreWork={() => scrollToSection('work')} />
-
-        <Suspense fallback={<div className="w-full py-24 bg-white" />}>
-          {/* 05 [WHITE] More Projects (Horizontal Carousel + Video Demos) */}
-          <MoreProjectsSection onSelectProject={setSelectedProject} />
+        <Suspense fallback={<div className="w-full py-24 bg-[#fbf9f5]" />}>
+          {/* 05 [IVORY/WHITE] Trusted By Brands Showcase (Image 3 Composition with Giant AF Logo) */}
+          <SignatureCraftSection onExploreWork={() => scrollToSection('work')} />
 
           {/* 06 [BLACK] Tech Stack & Skills Marquee */}
           <TechStackSection />
@@ -107,7 +108,7 @@ export default function App() {
         </Suspense>
       </main>
 
-      {/* Editorial Footer with Direct Contact */}
+      {/* 10 [BLACK] Editorial Footer with Direct Contact */}
       <div className="relative z-10">
         <Suspense fallback={<div className="w-full py-16 bg-black" />}>
           <Footer />

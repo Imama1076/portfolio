@@ -369,11 +369,11 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e2da]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-0 divide-y sm:divide-y-0 lg:divide-x divide-[#e5e2da]">
             {WORKFLOW_STEPS.map((step) => (
               <div
                 key={step.num}
-                className="workflow-step-item py-5 sm:py-2 sm:px-6 first:pl-0 last:pr-0 group transition-colors"
+                className="workflow-step-item py-5 sm:py-3 lg:py-2 sm:px-4 lg:px-6 lg:first:pl-0 lg:last:pr-0 group transition-colors"
               >
                 <span
                   className="block text-4xl sm:text-5xl font-light text-[#cbc6b8] group-hover:text-[#191817] transition-colors leading-none mb-3"

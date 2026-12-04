@@ -161,13 +161,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
             </div>
           </div>
 
-          {/* UPPER DARK BAND: Bigger Line 1 lifted comfortably + Subtext & Pills positioned cleanly higher */}
-          <div className="relative z-10 px-5 sm:px-10 md:px-14 pt-12 sm:pt-20 md:pt-24 lg:pt-28 pb-4 sm:pb-6 lg:pb-12 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-7 order-2 lg:order-1">
+          {/* UPPER DARK BAND: Lifted "BUILT FOR SPEED &" + Upper-Right Subtext & Pills cleanly above cutout seam */}
+          <div className="relative z-10 px-5 sm:px-10 md:px-14 pt-8 sm:pt-12 md:pt-14 lg:pt-10 pb-4 sm:pb-6 lg:pb-16 mt-2 sm:mt-4 lg:mt-6 mb-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-7 order-2 lg:order-1 pt-1 lg:pt-2">
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${activePill.id}-l1`}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.25 }}
@@ -179,7 +179,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
               </AnimatePresence>
             </div>
 
-            <div className="lg:col-span-5 order-1 lg:order-2 space-y-3.5 lg:pb-8">
+            <div className="lg:col-span-5 order-1 lg:order-2 space-y-3.5 lg:pt-1">
               <p className="text-xs sm:text-sm text-neutral-200 max-w-md leading-relaxed font-sans drop-shadow">
                 {activePill.subtext}
               </p>
@@ -205,10 +205,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
             </div>
           </div>
 
-          {/* LOWER L-SHAPED CUTOUT ROW: Bigger Line 2 tucked up cleanly next to the cutout step */}
+          {/* LOWER L-SHAPED CUTOUT ROW: "SEAMLESS CONTROL" shifted upward & slightly centered-right */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* Bottom-Left White Cutout Card */}
-            <div className="lg:col-span-4 relative bg-white text-[#191817] rounded-tr-[28px] pt-5 pr-5 sm:pr-6 pb-2 pl-2 sm:pl-3 flex flex-col justify-between gap-4 order-2 lg:order-1">
+            <div className="lg:col-span-4 relative bg-white text-[#191817] rounded-2xl lg:rounded-none lg:rounded-tr-[28px] m-3 lg:m-0 pt-5 px-5 sm:px-6 lg:pr-6 pb-4 lg:pb-2 lg:pl-3 flex flex-col justify-between gap-4 order-2 lg:order-1">
               <div
                 className="hidden lg:block pointer-events-none absolute bottom-full left-0 w-7 h-7"
                 style={{
@@ -259,12 +259,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
               </motion.div>
             </div>
 
-            {/* Bottom-Right Dark Extension: Bigger Line 2 aligned cleanly right beside the step */}
-            <div className="lg:col-span-8 px-5 sm:px-10 md:px-10 pt-0 pb-6 sm:pb-8 lg:pt-2 lg:pb-16 lg:pl-6 flex items-start justify-start text-left order-1 lg:order-2">
+            {/* Bottom-Right Dark Extension: Line 2 shifted cleanly higher & center-right toward the pills */}
+            <div className="lg:col-span-8 px-5 sm:px-10 md:px-10 pt-0 pb-4 sm:pb-6 lg:pt-0 lg:pb-24 lg:-mt-10 lg:pl-20 xl:pl-28 flex items-start justify-start text-left order-1 lg:order-2">
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${activePill.id}-l2`}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.25 }}

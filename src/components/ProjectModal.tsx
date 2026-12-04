@@ -96,8 +96,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </button>
         </div>
 
-        {/* Media Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto flex flex-col items-center justify-center flex-grow scrollbar-thin">
+        {/* Media & Project Details Body */}
+        <div className="p-4 sm:p-6 overflow-y-auto flex flex-col items-center flex-grow scrollbar-thin space-y-6">
           {/* Direct Video Player (No tab buttons needed) */}
           {hasVideo ? (
             <div className="w-full bg-black rounded-xl overflow-hidden shadow-2xl flex items-center justify-center border border-neutral-800">
@@ -174,6 +174,56 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   className="w-full h-auto max-h-[68vh] object-contain rounded-lg"
                 />
               </div>
+            </div>
+          )}
+
+          {/* Project Overview, Key Highlights & Metrics Details */}
+          {project.modalData && (
+            <div className="w-full border-t border-neutral-800 pt-5 space-y-5 text-left">
+              <div className="space-y-1.5">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 block">
+                  {project.modalData.subtitle}
+                </span>
+                <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed font-sans">
+                  {project.modalData.description}
+                </p>
+              </div>
+
+              {project.modalData.features && project.modalData.features.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {project.modalData.features.map((feat, fIdx) => (
+                    <div
+                      key={fIdx}
+                      className="p-3.5 rounded-xl bg-[#1a1a1a] border border-neutral-800 space-y-1"
+                    >
+                      <h4 className="text-xs sm:text-sm font-semibold text-white">
+                        {feat.title}
+                      </h4>
+                      <p className="text-[11px] sm:text-xs text-neutral-400 leading-relaxed">
+                        {feat.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {project.modalData.metricsBreakdown && project.modalData.metricsBreakdown.length > 0 && (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+                  {project.modalData.metricsBreakdown.map((m, mIdx) => (
+                    <div
+                      key={mIdx}
+                      className="p-3 rounded-lg bg-[#181818] border border-neutral-800/80"
+                    >
+                      <span className="block text-[10px] font-mono uppercase tracking-wider text-neutral-500">
+                        {m.label}
+                      </span>
+                      <span className="block text-xs sm:text-sm font-semibold text-white mt-0.5">
+                        {m.stat}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>

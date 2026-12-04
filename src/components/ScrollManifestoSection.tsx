@@ -54,15 +54,23 @@ export const ScrollManifestoSection: React.FC = () => {
   return (
     <section
       ref={containerRef}
-      className="w-full bg-black text-white relative py-24 sm:py-28 md:py-36 border-y border-neutral-900 overflow-hidden select-none"
+      className="w-full bg-black bg-fixed text-white relative py-24 sm:py-32 md:py-40 border-y border-neutral-900 overflow-hidden select-none"
+      style={{
+        backgroundColor: '#000000',
+        backgroundImage:
+          'radial-gradient(circle at 50% 40%, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.015) 38%, rgba(0,0,0,1) 75%), radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)',
+        backgroundSize: '100% 100%, 34px 34px',
+        backgroundAttachment: 'fixed',
+      }}
       id="manifesto"
     >
       {/* Subtle particle field behind scroll statement */}
-      <ParticleField density={24} tone="light" />
+      <ParticleField density={26} tone="light" />
 
-      {/* Subtle atmospheric ambient glow */}
+      {/* Subtle fixed atmospheric ambient glow */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(255,255,255,0.035),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-fixed bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(255,255,255,0.045),transparent_72%)]"
+        style={{ backgroundAttachment: 'fixed' }}
         aria-hidden="true"
       />
 

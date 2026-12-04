@@ -16,7 +16,11 @@ export const NarrativeSection: React.FC = () => {
 
   return (
     <section
-      className="w-full bg-white border-b border-[#e5e2da] py-16 sm:py-24 md:py-32 overflow-hidden relative"
+      className="w-full min-h-[88vh] lg:min-h-[92vh] bg-white border-b border-[#e5e2da] py-24 sm:py-32 md:py-40 flex items-center overflow-hidden relative bg-fixed"
+      style={{
+        backgroundImage: 'radial-gradient(rgba(25, 24, 23, 0.055) 1px, transparent 1px)',
+        backgroundSize: '28px 28px',
+      }}
       id="intro"
     >
       {/* Subtle architectural corner shapes */}
@@ -30,57 +34,36 @@ export const NarrativeSection: React.FC = () => {
       />
 
       <div className="w-full px-5 sm:px-10 md:px-14 lg:px-20 xl:px-24 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Left Side: Geometric Backdrop + Branded AF Monogram Studio Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left Side: Giant Transparent AF Logo BEHIND the Skills Container */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false, amount: 0.25 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 order-2 lg:order-1 relative flex items-center justify-center py-6 sm:py-8"
+            className="lg:col-span-5 order-2 lg:order-1 relative flex items-center justify-center py-14 sm:py-20 lg:py-24"
           >
-            {/* Geometric circle + architectural bars */}
+            {/* Large Bold AF Monogram Logo sitting clearly behind the skills card */}
             <div
-              className="pointer-events-none absolute w-52 h-52 sm:w-76 sm:h-76 rounded-full bg-[#191817] -translate-x-5 sm:-translate-x-10 -translate-y-4"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center z-0 overflow-visible"
               aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute right-2 sm:right-6 top-2 w-10 sm:w-14 h-44 sm:h-64 rounded-xl bg-[#eae6dc]"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute left-2 sm:left-4 bottom-2 w-24 sm:w-32 h-7 sm:h-9 rounded-xl bg-[#dbd7cd]"
-              aria-hidden="true"
-            />
+            >
+              <img
+                src="./assets/af-logo.png"
+                alt=""
+                className="w-[340px] sm:w-[480px] md:w-[540px] lg:w-[600px] max-w-[92vw] h-auto object-contain opacity-95 -translate-y-3 sm:-translate-y-5 select-none"
+              />
+            </div>
 
-            {/* Foreground Studio Identity & Skills Card with AF Monogram Logo */}
-            <div className="relative z-10 w-full max-w-[440px] bg-[#fbf9f5] border border-[#d6d2c4] rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
-              {/* Brand Header featuring AF Monogram Logo */}
-              <div className="flex items-center justify-between gap-4 border-b border-[#e5e2da] pb-4">
-                <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white border border-[#e5e2da] p-2 flex items-center justify-center shadow-xs shrink-0">
-                    <img
-                      src="./assets/af-logo.jpg"
-                      alt="Amama Fayyaz monogram logo"
-                      className="w-full h-full object-contain mix-blend-multiply"
-                    />
-                  </div>
-                  <div>
-                    <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#7a776f]">
-                      Studio Identity
-                    </span>
-                    <p
-                      className="text-lg sm:text-xl font-normal uppercase tracking-wide text-[#191817] leading-tight"
-                      style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
-                    >
-                      Amama Fayyaz
-                    </p>
-                  </div>
-                </div>
-                <span className="w-2 h-2 rounded-full bg-[#191817] shrink-0" />
+            {/* Foreground Frosted Skills Container in Front of Giant AF Logo */}
+            <div className="relative z-10 w-full max-w-[350px] sm:max-w-[375px] bg-white/85 backdrop-blur-md border border-[#d6d2c4] rounded-2xl sm:rounded-3xl p-6 sm:p-7 shadow-[0_25px_65px_-15px_rgba(25,24,23,0.22)] space-y-5">
+              <div className="flex items-center justify-between border-b border-[#e5e2da] pb-3.5">
+                <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#7a776f]">
+                  Core Stack &amp; Focus
+                </span>
+                <span className="w-2 h-2 rounded-full bg-[#191817]" />
               </div>
 
-              {/* Core Stack Rows */}
               <div className="space-y-4 text-left">
                 <div>
                   <span className="block text-[10px] font-mono uppercase tracking-wider text-[#7a776f]">
@@ -92,10 +75,10 @@ export const NarrativeSection: React.FC = () => {
                 </div>
                 <div>
                   <span className="block text-[10px] font-mono uppercase tracking-wider text-[#7a776f]">
-                    Frontend
+                    CMS Solutions
                   </span>
                   <p className="text-sm sm:text-base font-semibold text-[#191817] mt-0.5">
-                    HTML, CSS, JavaScript
+                    Business Websites, Online Stores, Custom Layouts
                   </p>
                 </div>
                 <div>
@@ -103,7 +86,7 @@ export const NarrativeSection: React.FC = () => {
                     Web Solutions &amp; AI
                   </span>
                   <p className="text-sm sm:text-base font-semibold text-[#191817] mt-0.5">
-                    AI-Powered Web Apps, PHP, MySQL
+                    AI-Powered Web Apps &amp; Interactive UI
                   </p>
                 </div>
               </div>

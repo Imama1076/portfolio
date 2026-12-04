@@ -58,10 +58,12 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick }) => {
           transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="mt-5 sm:mt-7"
         >
-          <p className="text-neutral-300 text-xs sm:text-sm md:text-base lg:text-lg font-medium uppercase tracking-[0.14em] sm:tracking-[0.2em] max-w-5xl mx-auto leading-relaxed px-3">
-            WordPress Developer{' '}
-            <span className="text-neutral-600 font-bold px-1.5 sm:px-2">|</span> AI-Powered Web Developer{' '}
-            <span className="text-neutral-600 font-bold px-1.5 sm:px-2">|</span> eCommerce &amp; CMS
+          <p className="text-neutral-300 text-[11px] sm:text-sm md:text-base lg:text-lg font-medium uppercase tracking-[0.12em] sm:tracking-[0.2em] max-w-5xl mx-auto leading-relaxed px-2 flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 gap-y-1">
+            <span>WordPress Developer</span>
+            <span className="text-neutral-600 font-bold" aria-hidden="true">|</span>
+            <span>AI-Powered Web Developer</span>
+            <span className="text-neutral-600 font-bold" aria-hidden="true">|</span>
+            <span>eCommerce &amp; CMS</span>
           </p>
         </motion.div>
       </div>

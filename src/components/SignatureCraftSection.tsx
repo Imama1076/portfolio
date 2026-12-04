@@ -1,213 +1,223 @@
-import React, { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
-import { ParticleField } from './ParticleField';
+import React, { useEffect, useRef, useState } from 'react';
+import { animate, motion, useInView, useScroll, useTransform } from 'motion/react';
+import { ArrowRight, Clock, ShieldCheck } from 'lucide-react';
 
 interface SignatureCraftSectionProps {
   onExploreWork?: () => void;
 }
 
-const CRAFT_PILLARS = [
-  {
-    id: 'delivery',
-    label: 'Modular Design',
-    tag: 'WordPress & Elementor',
-    caption: 'Clean modular templates & effortless client editing',
-    image: './assets/editorial/modular-ui-3d.jpg',
-  },
-  {
-    id: 'seo',
-    label: 'SEO & Speed',
-    tag: 'Performance & Search',
-    caption: 'Core Web Vitals tuned for higher visibility & speed',
-    image: './assets/editorial/seo-speed-3d.jpg',
-  },
-  {
-    id: 'ecommerce',
-    label: 'Online Stores',
-    tag: 'WooCommerce Craft',
-    caption: 'Conversion-ready catalogs & smooth checkout flows',
-    image: './assets/editorial/ecommerce-studio.jpg',
-  },
-];
+interface CountUpMetricProps {
+  target: number;
+  suffix: string;
+  label: string;
+  delay?: number;
+}
 
-const TICKER_ITEMS = [
-  'WORDPRESS',
-  'ELEMENTOR',
-  'WOOCOMMERCE',
-  'FAST DELIVERY',
-  'SEO & SPEED',
-  'RELIABILITY',
-  'CLEAN UX',
-  'ON-TIME LAUNCH',
-];
+const CountUpMetric: React.FC<CountUpMetricProps> = ({ target, suffix, label, delay = 0 }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: false, amount: 0.45 });
+  const [displayValue, setDisplayValue] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) {
+      setDisplayValue(0);
+      return;
+    }
+
+    const controls = animate(0, target, {
+      duration: 1.35,
+      delay,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => {
+        setDisplayValue(Math.round(latest));
+      },
+    });
+
+    return () => controls.stop();
+  }, [isInView, target, delay]);
+
+  return (
+    <div ref={ref} className="text-left space-y-0.5">
+      <div
+        className="text-3xl sm:text-4xl font-normal uppercase tracking-wide text-[#191817] leading-none tabular-nums"
+        style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
+      >
+        {displayValue}
+        <span className="text-[#5a5750]">{suffix}</span>
+      </div>
+      <span className="block text-[10px] font-mono uppercase tracking-[0.12em] text-[#7a776f]">
+        {label}
+      </span>
+    </div>
+  );
+};
 
 export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
   onExploreWork,
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activePillar = CRAFT_PILLARS[activeIndex];
+  const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
-    target: containerRef,
+    target: sectionRef,
     offset: ['start end', 'end start'],
   });
 
-  const mediaScale = useTransform(scrollYProgress, [0.12, 0.5, 0.88], [0.88, 1.06, 0.94]);
-  const ribbonShift = useTransform(scrollYProgress, [0, 1], ['0%', '-18%']);
+  const logoScale = useTransform(scrollYProgress, [0.1, 0.5, 0.9], [0.88, 1.06, 0.94]);
 
   return (
     <section
-      ref={containerRef}
-      className="w-full min-h-screen bg-black text-white border-y border-neutral-900 relative overflow-hidden pt-20 sm:pt-24 pb-8 sm:pb-10 flex flex-col justify-between select-none"
+      ref={sectionRef}
+      className="w-full lg:min-h-screen bg-[#fbf9f5] text-[#191817] border-y border-[#e5e2da] relative overflow-hidden px-5 sm:px-10 md:px-14 lg:px-20 xl:px-24 pt-14 sm:pt-16 lg:pt-20 pb-6 sm:pb-8 flex flex-col justify-between select-none"
     >
-      {/* Plain Black Background with Scroll-Synchronized Particles */}
-      <ParticleField density={54} tone="light" scrollSync />
+      {/* Monumental Centered Transparent AF Logo Backdrop on Desktop */}
+      <motion.div
+        style={{ scale: logoScale }}
+        className="hidden lg:flex pointer-events-none absolute inset-0 items-center justify-center z-0"
+        aria-hidden="true"
+      >
+        <img
+          src="./assets/af-logo.png"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="w-[380px] xl:w-[460px] h-auto object-contain opacity-90 -translate-y-6 select-none"
+        />
+      </motion.div>
 
-      <div className="w-full flex-grow px-5 sm:px-10 md:px-14 lg:px-20 xl:px-24 relative z-10 flex flex-col justify-between gap-8">
-        {/* Top Row */}
+      {/* Top Split Row: Full-width composition with bigger, readable side text & animated metric counters */}
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10 mt-1 sm:mt-2">
+        {/* Top-Left: Larger Value Statement + Pill CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start"
-        >
-          <div className="lg:col-span-7">
-            <h2
-              className="text-3xl sm:text-5xl md:text-6xl font-light uppercase tracking-wide text-white leading-[0.96]"
-              style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 300 }}
-            >
-              Built With Speed &mdash; Delivered On Time
-              <br />
-              <span className="text-neutral-400">Engineered To Last</span>
-            </h2>
-          </div>
-
-          <div className="lg:col-span-5 lg:text-right flex flex-col lg:items-end justify-between gap-2">
-            <p className="text-xs sm:text-sm text-neutral-300 max-w-md leading-relaxed font-sans">
-              Clients hire me for clean WordPress &amp; Elementor design, fast delivery, and websites they can rely on every day.
-            </p>
-            <button
-              type="button"
-              onClick={onExploreWork}
-              className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-white border-b border-white/40 hover:border-white pb-0.5 transition-colors cursor-pointer group w-fit"
-            >
-              <span>See Featured Work</span>
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
-          </div>
-        </motion.div>
-
-        {/* Center Stage: Larger Scroll-Zooming Visual Card + Full-Width Ticker */}
-        <div className="relative py-4 flex items-center justify-center my-auto w-full">
-          <div
-            className="pointer-events-none absolute left-1/2 -translate-x-1/2 w-screen top-1/2 -translate-y-1/2 border-y border-white/15 bg-black/80 py-3.5 sm:py-4 overflow-hidden z-0"
-            aria-hidden="true"
-          >
-            <motion.div
-              style={{ x: ribbonShift }}
-              className="flex items-center justify-center whitespace-nowrap gap-8 sm:gap-12 text-[11px] sm:text-xs font-mono uppercase tracking-[0.28em] text-neutral-300 w-max mx-auto"
-            >
-              {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
-                <span key={idx} className="inline-flex items-center gap-8 sm:gap-12">
-                  <span>{item}</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-neutral-500" />
-                </span>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Larger Visual-First Scroll-Scaling Card */}
-          <motion.div
-            style={{ scale: mediaScale }}
-            className="relative z-10 w-full max-w-[340px] sm:max-w-[520px] md:max-w-[580px] lg:max-w-[620px] bg-white text-[#191817] rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-[0_30px_90px_-10px_rgba(0,0,0,0.95)] border border-white/25"
-          >
-            <div className="relative rounded-xl sm:rounded-2xl overflow-hidden aspect-[16/10] bg-[#141414]">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={activePillar.id}
-                  src={activePillar.image}
-                  alt={activePillar.label}
-                  loading="lazy"
-                  decoding="async"
-                  initial={{ opacity: 0, scale: 1.05 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="w-full h-full object-cover object-center"
-                />
-              </AnimatePresence>
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activePillar.id}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.22 }}
-                className="pt-3.5 pb-1 px-2 flex items-center justify-between gap-3"
-              >
-                <div>
-                  <span className="block text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#7a776f]">
-                    {activePillar.tag}
-                  </span>
-                  <span className="block text-sm sm:text-base font-semibold text-[#191817] mt-0.5">
-                    {activePillar.caption}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={onExploreWork}
-                  className="w-9 h-9 rounded-full bg-[#191817] text-white flex items-center justify-center shrink-0 hover:scale-105 transition-transform cursor-pointer"
-                  aria-label="Explore projects"
-                >
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-              </motion.div>
-            </AnimatePresence>
-          </motion.div>
-        </div>
-
-        {/* Bottom Row: Anchored cleanly at bottom edge */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pt-5 border-t border-white/10"
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-4 space-y-4 text-left"
         >
-          <div className="lg:col-span-7 flex flex-wrap items-center gap-2">
-            {CRAFT_PILLARS.map((pillar, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={pillar.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  className={`px-4 py-2 rounded-full text-[11px] font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'bg-white text-black font-bold shadow-md'
-                      : 'bg-white/[0.06] text-neutral-300 border border-white/15 hover:bg-white/15 hover:text-white'
-                  }`}
-                >
-                  {pillar.label}
-                </button>
-              );
-            })}
-          </div>
+          <p className="text-base sm:text-lg md:text-[20px] font-mono uppercase tracking-[0.1em] text-[#191817] font-semibold leading-snug max-w-md">
+            Launch your next website with trusted WordPress &amp; web solutions.
+          </p>
+          <p className="text-sm sm:text-base text-[#5a5750] max-w-md leading-relaxed font-sans">
+            Helping founders, local vendors, and digital brands stand out with clean design and reliable builds.
+          </p>
+          <button
+            type="button"
+            onClick={onExploreWork}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#191817] text-white hover:bg-neutral-800 font-sans text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-lg hover:scale-[1.03] active:scale-95 cursor-pointer group"
+          >
+            <span>Explore Work</span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+          </button>
+        </motion.div>
 
-          <div className="lg:col-span-5 lg:text-right">
-            <p
-              className="text-2xl sm:text-3xl md:text-4xl font-light uppercase tracking-wide text-white leading-none"
+        {/* Center Spacer over Giant AF Logo (Desktop) */}
+        <div className="hidden lg:block lg:col-span-4" />
+
+        {/* Mobile/Tablet Centered AF Monogram Logo */}
+        <div className="lg:hidden flex items-center justify-center py-4">
+          <img
+            src="./assets/af-logo.png"
+            alt="AF Monogram"
+            loading="lazy"
+            decoding="async"
+            className="w-[210px] sm:w-[270px] h-auto object-contain opacity-95 select-none"
+          />
+        </div>
+
+        {/* Top-Right: Larger Stacked Studio Heading + Animated Counting Timer Metrics */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-4 flex flex-col lg:items-end text-left lg:text-right space-y-5"
+        >
+          <div>
+            <h2
+              className="text-4xl sm:text-5xl md:text-6xl xl:text-[68px] font-light uppercase tracking-wide text-[#191817] leading-[0.92]"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 300 }}
             >
-              Speed &mdash; Trust &amp; Reliability
+              TRUSTED
+              <br />
+              WEB &amp; CMS
+              <br />
+              <span className="text-[#5a5750]">STUDIO</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#5a5750] max-w-md lg:ml-auto mt-3 leading-relaxed font-sans">
+              End-to-end WordPress, Elementor, and WooCommerce builds focused on speed, clarity, and effortless ownership.
             </p>
           </div>
+
+          {/* Animated Scroll-Triggered Studio Metrics Counter */}
+          <div className="w-full max-w-[360px] rounded-2xl bg-white/95 backdrop-blur-md border border-[#d6d2c4] p-4 sm:p-5 shadow-xl space-y-3">
+            <div className="flex items-center justify-between border-b border-[#ece8df] pb-2">
+              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#7a776f]">
+                Delivery Metrics
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#191817]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                Live Record
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-3 pt-0.5">
+              <CountUpMetric target={7} suffix="+" label="Projects" delay={0.05} />
+              <CountUpMetric target={100} suffix="%" label="Responsive" delay={0.15} />
+              <CountUpMetric target={24} suffix="h" label="Turnaround" delay={0.25} />
+            </div>
+          </div>
         </motion.div>
+      </div>
+
+      {/* Bottom Area: Floating Trust Cards Lifted Slightly + Giant Edge-to-Edge "TRUSTED BY BRANDS" Text */}
+      <div className="w-full relative z-10 space-y-6 sm:space-y-8 mt-auto pt-8 sm:pt-10 lg:pt-6">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-end gap-3 -translate-y-1 sm:-translate-y-3"
+        >
+          <div className="rounded-2xl bg-[#191817] text-white px-5 py-3.5 shadow-xl flex-1 sm:flex-none min-w-[165px]">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+                Turnaround
+              </span>
+              <Clock className="w-3.5 h-3.5 text-white" />
+            </div>
+            <p
+              className="text-2xl sm:text-3xl font-normal uppercase tracking-wide leading-none"
+              style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
+            >
+              Fast Delivery
+            </p>
+            <span className="text-[11px] sm:text-xs text-neutral-300">Milestone-driven launches</span>
+          </div>
+
+          <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-[#d6d2c4] text-[#191817] px-5 py-3.5 shadow-xl flex-1 sm:flex-none min-w-[170px]">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#7a776f]">
+                Standard
+              </span>
+              <ShieldCheck className="w-3.5 h-3.5 text-[#191817]" />
+            </div>
+            <p
+              className="text-2xl sm:text-3xl font-normal uppercase tracking-wide leading-none"
+              style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
+            >
+              100% Reliable
+            </p>
+            <span className="text-[11px] sm:text-xs text-[#5a5750]">Tested UX &amp; easy editing</span>
+          </div>
+        </motion.div>
+
+        <div className="overflow-hidden w-full border-t border-[#e5e2da] pt-3">
+          <h3
+            className="text-[13.5vw] sm:text-[12.5vw] md:text-[11.8vw] font-normal uppercase text-[#191817] leading-[0.86] tracking-tight text-center w-full whitespace-nowrap select-none"
+            style={{ fontFamily: '"Bebas Neue", "Antonio", "Oswald", sans-serif' }}
+          >
+            TRUSTED BY BRANDS
+          </h3>
+        </div>
       </div>
     </section>
   );

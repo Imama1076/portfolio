@@ -179,7 +179,7 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
                   </div>
                 </div>
 
-                {/* Metadata & Description */}
+                 {/* Metadata & Description */}
                 <div>
                   <h3
                     className="text-2xl sm:text-3xl md:text-4xl font-normal uppercase text-[#191817] tracking-wide group-hover:text-neutral-700 transition-colors leading-none"
