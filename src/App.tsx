@@ -7,6 +7,8 @@ import React, { useState, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { NarrativeSection } from './components/NarrativeSection';
+import { ScrollManifestoSection } from './components/ScrollManifestoSection';
+import { SignatureCraftSection } from './components/SignatureCraftSection';
 import { ProductionSystemsSection } from './components/ProductionSystemsSection';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -14,21 +16,15 @@ import { useSmoothScroll, getLenis } from './hooks/useSmoothScroll';
 import { CASE_STUDIES } from './data/portfolioData';
 import { CaseStudy, SecondaryProject } from './types';
 
-// Lazy-loaded below-the-fold sections for fast initial load & smooth performance
-const ScrollManifestoSection = lazy(() =>
-  import('./components/ScrollManifestoSection').then((m) => ({ default: m.ScrollManifestoSection }))
-);
+// Lazy-loaded lower sections for fast initial paint & smooth scrolling
 const MoreProjectsSection = lazy(() =>
   import('./components/MoreProjectsSection').then((m) => ({ default: m.MoreProjectsSection }))
 );
-const SignatureCraftSection = lazy(() =>
-  import('./components/SignatureCraftSection').then((m) => ({ default: m.SignatureCraftSection }))
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
 );
 const TechStackSection = lazy(() =>
   import('./components/TechStackSection').then((m) => ({ default: m.TechStackSection }))
-);
-const ServicesSection = lazy(() =>
-  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
 );
 const ToolkitSection = lazy(() =>
   import('./components/ToolkitSection').then((m) => ({ default: m.ToolkitSection }))
@@ -74,31 +70,29 @@ export default function App() {
         </div>
       </div>
 
-      {/* Main Content Sections: Strict Black & White Alternation */}
+      {/* Main Content Sections: User-Specified Flow */}
       <main className="relative z-10 w-full bg-white flex-grow shadow-[0_-25px_60px_rgba(0,0,0,0.5)]">
-        {/* 01 [WHITE] About Me + Giant AF Logo Behind Skills Card */}
+        {/* 01 [WHITE] About Me + Giant AF Logo & Expandable Core Stack Card */}
         <NarrativeSection />
 
-        <Suspense fallback={<div className="w-full py-24 bg-black" />}>
-          {/* 02 [BLACK] Letter-by-Letter Promise Statement */}
-          <ScrollManifestoSection />
+        {/* 02 [BLACK] Letter-by-Letter Custom Websites Statement */}
+        <ScrollManifestoSection />
 
-          {/* 03 [WHITE] More Projects (Horizontal Carousel + Video Demos) */}
-          <MoreProjectsSection onSelectProject={setSelectedProject} />
-        </Suspense>
+        {/* 03 [IVORY] Giant AF Logo, Metrics & Trusted By Brands */}
+        <SignatureCraftSection onExploreWork={() => scrollToSection('work')} />
 
-        {/* 04 [BLACK] Featured Projects (Image 2 Staggered Grid + Top Trust Strip) */}
+        {/* 04 [WHITE TRUST BAR -> BLACK] Featured Projects Staircase */}
         <ProductionSystemsSection onSelectCaseStudy={setSelectedProject} />
 
-        <Suspense fallback={<div className="w-full py-24 bg-[#fbf9f5]" />}>
-          {/* 05 [IVORY/WHITE] Trusted By Brands Showcase (Image 3 Composition with Giant AF Logo) */}
-          <SignatureCraftSection onExploreWork={() => scrollToSection('work')} />
+        <Suspense fallback={<div className="w-full py-24 bg-white" />}>
+          {/* 05 [WHITE] More Projects Carousel */}
+          <MoreProjectsSection onSelectProject={setSelectedProject} />
 
-          {/* 06 [BLACK] Tech Stack & Skills Marquee */}
-          <TechStackSection />
-
-          {/* 07 [BLACK -> WHITE] Services Cutout Bento & Client Benefits */}
+          {/* 06 [BLACK -> WHITE] Services Cutout Bento & Benefits */}
           <ServicesSection onInquire={() => scrollToSection('contact')} />
+
+          {/* 07 [BLACK] Tech Stack & Skills Marquee */}
+          <TechStackSection />
 
           {/* 08 [BLACK] Engineering Standards & Tilted Ribbons */}
           <ToolkitSection />

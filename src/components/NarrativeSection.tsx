@@ -1,9 +1,52 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { getLenis } from '../hooks/useSmoothScroll';
 
+const TYPEWRITER_PHRASES = [
+  'amama fayyaz',
+  'a wordpress builder',
+  'an ai web developer',
+  'an ecommerce specialist',
+];
+
 export const NarrativeSection: React.FC = () => {
+  const [isCardExpanded, setIsCardExpanded] = useState(false);
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [charCount, setCharCount] = useState(TYPEWRITER_PHRASES[0].length);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  // Continuous typewriter loop matching the portfolio aesthetic
+  useEffect(() => {
+    const currentPhrase = TYPEWRITER_PHRASES[phraseIdx];
+    let delay = isDeleting ? 45 : 85;
+
+    if (!isDeleting && charCount === currentPhrase.length) {
+      delay = phraseIdx === 0 ? 2200 : 1600;
+    } else if (isDeleting && charCount === 0) {
+      delay = 280;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (!isDeleting) {
+        if (charCount < currentPhrase.length) {
+          setCharCount((prev) => prev + 1);
+        } else {
+          setIsDeleting(true);
+        }
+      } else if (charCount > 0) {
+        setCharCount((prev) => prev - 1);
+      } else {
+        setIsDeleting(false);
+        setPhraseIdx((prev) => (prev + 1) % TYPEWRITER_PHRASES.length);
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [charCount, isDeleting, phraseIdx]);
+
+  const typedText = TYPEWRITER_PHRASES[phraseIdx].slice(0, charCount);
+
   const handleContactClick = () => {
     const lenis = getLenis();
     const el = document.getElementById('contact');
@@ -23,24 +66,36 @@ export const NarrativeSection: React.FC = () => {
       }}
       id="intro"
     >
-      {/* Subtle architectural corner shapes */}
-      <div
-        className="pointer-events-none absolute -top-24 -left-24 w-56 h-56 sm:w-80 sm:h-80 rounded-full bg-[#f4f1ea]"
+      {/* Slowly floating soft grey architectural circles in background */}
+      <motion.div
+        animate={{
+          x: [0, 26, -12, 0],
+          y: [0, 22, -16, 0],
+          scale: [1, 1.07, 0.96, 1],
+        }}
+        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -top-24 -left-24 w-56 h-56 sm:w-80 sm:h-80 rounded-full bg-[#e9e4da]/85 will-change-transform"
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute -bottom-28 -right-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#f4f1ea]"
+      <motion.div
+        animate={{
+          x: [0, -24, 14, 0],
+          y: [0, -20, 16, 0],
+          scale: [1, 0.95, 1.08, 1],
+        }}
+        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -bottom-28 -right-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#e9e4da]/85 will-change-transform"
         aria-hidden="true"
       />
 
       <div className="w-full px-5 sm:px-10 md:px-14 lg:px-20 xl:px-24 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Side: Giant Transparent AF Logo BEHIND the Skills Container */}
+          {/* Left Side: Slides in from Left on Scroll + Interactive Click-to-Expand Skills Card */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.25 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, x: -72, scale: 0.96 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 order-2 lg:order-1 relative flex items-center justify-center py-14 sm:py-20 lg:py-24"
           >
             {/* Large Bold AF Monogram Logo sitting clearly behind the skills card */}
@@ -55,13 +110,28 @@ export const NarrativeSection: React.FC = () => {
               />
             </div>
 
-            {/* Foreground Frosted Skills Container in Front of Giant AF Logo */}
-            <div className="relative z-10 w-full max-w-[350px] sm:max-w-[375px] bg-white/85 backdrop-blur-md border border-[#d6d2c4] rounded-2xl sm:rounded-3xl p-6 sm:p-7 shadow-[0_25px_65px_-15px_rgba(25,24,23,0.22)] space-y-5">
-              <div className="flex items-center justify-between border-b border-[#e5e2da] pb-3.5">
+            {/* Foreground Interactive Skills Container (Click toggles bigger size smoothly) */}
+            <motion.button
+              type="button"
+              onClick={() => setIsCardExpanded((prev) => !prev)}
+              animate={{
+                scale: isCardExpanded ? 1.09 : 1,
+                y: isCardExpanded ? -6 : 0,
+              }}
+              whileHover={{ scale: isCardExpanded ? 1.1 : 1.025 }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+              aria-pressed={isCardExpanded}
+              className={`relative z-10 w-full max-w-[350px] sm:max-w-[375px] bg-white/88 backdrop-blur-md border rounded-2xl sm:rounded-3xl p-6 sm:p-7 space-y-5 text-left cursor-pointer transition-shadow duration-300 focus:outline-none ${
+                isCardExpanded
+                  ? 'border-[#191817] shadow-[0_32px_80px_-14px_rgba(25,24,23,0.34)]'
+                  : 'border-[#d6d2c4] shadow-[0_25px_65px_-15px_rgba(25,24,23,0.22)]'
+              }`}
+            >
+              <div className="border-b border-[#e5e2da] pb-3.5">
                 <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#7a776f]">
                   Core Stack &amp; Focus
                 </span>
-                <span className="w-2 h-2 rounded-full bg-[#191817]" />
               </div>
 
               <div className="space-y-4 text-left">
@@ -90,15 +160,15 @@ export const NarrativeSection: React.FC = () => {
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.button>
           </motion.div>
 
-          {/* Right Side: Clean Intro Typography, Role, Bio & CTA */}
+          {/* Right Side: Slides in from Right on Scroll + Live Typewriter Intro Heading */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 72 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.25 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 order-1 lg:order-2 space-y-5 sm:space-y-6 text-left"
           >
             <div className="space-y-2">
@@ -106,12 +176,16 @@ export const NarrativeSection: React.FC = () => {
                 About Me
               </span>
               <h2
-                className="text-4xl sm:text-6xl md:text-7xl font-normal text-[#191817] tracking-wide leading-[1.0] uppercase"
+                className="text-4xl sm:text-6xl md:text-7xl font-normal text-[#191817] tracking-wide leading-[1.06] uppercase min-h-[2.2em] sm:min-h-[1.15em]"
                 style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
               >
                 Hello, I&apos;m{' '}
-                <span className="font-editorial-italic lowercase text-[#5a5750] font-normal tracking-normal">
-                  Amama Fayyaz
+                <span className="font-editorial-italic lowercase text-[#5a5750] font-normal tracking-normal inline-block">
+                  {typedText}
+                  <span
+                    className="inline-block w-[2px] h-[0.82em] bg-[#191817] ml-1 align-middle animate-pulse"
+                    aria-hidden="true"
+                  />
                 </span>
               </h2>
               <p className="text-lg sm:text-xl font-semibold text-[#191817] pt-1">
