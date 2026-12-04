@@ -93,12 +93,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
       ref={bentoRef}
       className="w-full bg-white border-b border-[#e5e2da] select-none overflow-hidden"
     >
-      <div className="w-full px-2 sm:px-3 md:px-4 pt-2 sm:pt-3 pb-16 sm:pb-24 space-y-12 sm:space-y-16">
-        {/* Cutout Bento Container occupying full screen width & height */}
-        <div className="relative rounded-[24px] sm:rounded-[28px] bg-[#141414] text-white overflow-hidden lg:min-h-[calc(100dvh-1.5rem)] flex flex-col justify-between">
+      <div className="w-full px-3 sm:px-5 md:px-6 pt-3 sm:pt-4 pb-16 sm:pb-20">
+        {/* TOP BENTO BANNER (Dark Rounded Card matching Image 3 layout structure) */}
+        <div className="relative rounded-[24px] sm:rounded-[28px] bg-[#141414] text-white overflow-hidden lg:min-h-[460px] xl:min-h-[500px] flex flex-col justify-between">
           <ParticleField density={34} tone="light" scrollSync />
 
-          {/* Centered Floating Web-Portfolio 3D Diorama Backdrop */}
+          {/* Centered 3D Studio Backdrop */}
           <div
             className="pointer-events-none absolute inset-0 flex items-center justify-end opacity-85"
             aria-hidden="true"
@@ -110,13 +110,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
               decoding="async"
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#141414]/85 via-[#141414]/35 to-[#141414]/70" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#141414]/35 via-transparent to-[#141414]/90" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#141414]/85 via-[#141414]/40 to-[#141414]/70" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#141414]/30 via-transparent to-[#141414]/85" />
           </div>
 
           {/* TOP CUTOUT NOTCHES */}
           <div className="relative z-20 flex items-start justify-between">
-            <div className="relative bg-white text-[#191817] rounded-br-[22px] sm:rounded-br-[24px] pr-4 sm:pr-7 pb-2.5 sm:pb-3 pt-1 pl-2 sm:pl-4 flex items-center gap-1.5 sm:gap-2">
+            <div className="relative bg-white text-[#191817] rounded-br-[22px] sm:rounded-br-[24px] pr-4 sm:pr-7 pb-2.5 sm:pb-3 pt-1.5 pl-2.5 sm:pl-4 flex items-center gap-1.5 sm:gap-2">
               <span className="px-3 py-1 rounded-full bg-[#191817] text-white text-[10px] sm:text-xs font-mono uppercase tracking-wider font-semibold">
                 Services
               </span>
@@ -137,7 +137,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
               />
             </div>
 
-            <div className="relative bg-white text-[#191817] rounded-bl-[22px] sm:rounded-bl-[24px] pl-4 sm:pl-7 pb-2.5 sm:pb-3 pt-1 pr-2 sm:pr-4">
+            <div className="relative bg-white text-[#191817] rounded-bl-[22px] sm:rounded-bl-[24px] pl-4 sm:pl-7 pb-2.5 sm:pb-3 pt-1.5 pr-2.5 sm:pr-4">
               <button
                 type="button"
                 onClick={onInquire}
@@ -161,9 +161,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
             </div>
           </div>
 
-          {/* UPPER DARK BAND: Line 1 settled at center-low left + Subtext & Pills lowered over the laptop area */}
-          <div className="relative z-10 px-5 sm:px-10 md:px-14 pt-10 sm:pt-16 lg:pt-28 pb-6 sm:pb-8 lg:pb-8 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-7 order-2 lg:order-1 pb-2 lg:pb-4">
+          {/* MIDDLE BAND: Line 1 on Left aligned side-by-side with Subtext & Pills on Right */}
+          <div className="relative z-10 px-5 sm:px-8 md:px-10 pt-10 sm:pt-14 lg:pt-16 pb-4 sm:pb-5 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-end">
+            <div className="lg:col-span-6 order-2 lg:order-1">
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${activePill.id}-l1`}
@@ -171,7 +171,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.25 }}
-                  className="text-5xl sm:text-6xl md:text-7xl xl:text-[86px] font-normal uppercase tracking-wide text-white leading-[0.88]"
+                  className="text-4xl sm:text-6xl md:text-7xl xl:text-[78px] font-normal uppercase tracking-wide text-white leading-[0.88]"
                   style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
                 >
                   {activePill.line1}
@@ -179,7 +179,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
               </AnimatePresence>
             </div>
 
-            <div className="lg:col-span-5 order-1 lg:order-2 space-y-3.5 lg:pt-10 lg:pb-2">
+            <div className="lg:col-span-6 order-1 lg:order-2 space-y-3 lg:pl-4">
               <p className="text-xs sm:text-sm text-neutral-200 max-w-md leading-relaxed font-sans drop-shadow">
                 {activePill.subtext}
               </p>
@@ -205,10 +205,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
             </div>
           </div>
 
-          {/* LOWER L-SHAPED CUTOUT ROW: Line 2 positioned cleanly directly below pills */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* Bottom-Left White Cutout Card */}
-            <div className="lg:col-span-4 relative bg-white text-[#191817] rounded-2xl lg:rounded-none lg:rounded-tr-[28px] m-3 lg:m-0 pt-5 px-5 sm:px-6 lg:pr-6 pb-4 lg:pb-2 lg:pl-3 flex flex-col justify-between gap-4 order-2 lg:order-1">
+          {/* BOTTOM CUTOUT ROW: Compact White Notch Left (Title + Desc + Monogram Badges) & Giant Line 2 Right */}
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-end">
+            {/* Bottom-Left White Cutout Step */}
+            <div className="lg:col-span-4 relative bg-white text-[#191817] rounded-2xl lg:rounded-none lg:rounded-tr-[28px] m-3 lg:m-0 pt-5 pr-5 sm:pr-6 pb-3 lg:pb-2 pl-4 sm:pl-5 lg:pl-3 order-2 lg:order-1">
               <div
                 className="hidden lg:block pointer-events-none absolute bottom-full left-0 w-7 h-7"
                 style={{
@@ -222,45 +222,30 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                 }}
               />
 
-              <div className="space-y-1 px-1">
+              <div className="flex items-start justify-between gap-3">
                 <h3
-                  className="text-xl sm:text-2xl font-normal uppercase tracking-wide text-[#191817] leading-none"
+                  className="text-2xl sm:text-3xl font-normal uppercase tracking-wide text-[#191817] leading-[0.95]"
                   style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
                 >
                   {activePill.cornerTitle}
                 </h3>
-                <p className="text-xs text-[#5a5750] leading-relaxed font-sans">
-                  {activePill.cornerDesc}
-                </p>
+                {/* Two clean minimalist round monogram/status circles matching Image 3 cutout corner */}
+                <div className="flex items-center -space-x-2 shrink-0 pt-0.5" aria-hidden="true">
+                  <span className="w-8 h-8 rounded-full bg-[#191817] text-white border-2 border-white flex items-center justify-center text-[10px] font-mono font-bold shadow-sm">
+                    WP
+                  </span>
+                  <span className="w-8 h-8 rounded-full bg-[#f4f1ea] text-[#191817] border-2 border-white flex items-center justify-center text-[10px] font-mono font-bold shadow-sm">
+                    AI
+                  </span>
+                </div>
               </div>
-
-              <motion.div
-                style={{ scale: thumbScale }}
-                onClick={onInquire}
-                className="relative rounded-2xl overflow-hidden aspect-[16/9] bg-[#141414] border border-[#e5e2da] group cursor-pointer shadow-md"
-              >
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={activePill.id}
-                    src={activePill.cornerImage}
-                    alt={activePill.cornerTitle}
-                    loading="lazy"
-                    decoding="async"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  />
-                </AnimatePresence>
-                <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#191817] flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </span>
-              </motion.div>
+              <p className="text-xs text-[#5a5750] leading-relaxed font-sans mt-2.5">
+                {activePill.cornerDesc}
+              </p>
             </div>
 
-            {/* Bottom-Right Dark Extension: Line 2 tucked below description & pills */}
-            <div className="lg:col-span-8 px-5 sm:px-10 md:px-10 pt-0 pb-6 sm:pb-8 lg:pt-2 lg:pb-16 lg:pl-16 xl:pl-24 flex items-start justify-start text-left order-1 lg:order-2">
+            {/* Bottom-Right Dark Extension: Giant Line 2 Right Beside Cutout & Directly Under Pills */}
+            <div className="lg:col-span-8 px-5 sm:px-8 md:px-10 pt-0 pb-5 sm:pb-7 lg:pt-2 lg:pb-10 lg:pl-6 flex items-end justify-start text-left order-1 lg:order-2">
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${activePill.id}-l2`}
@@ -268,7 +253,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.25 }}
-                  className="text-5xl sm:text-6xl md:text-7xl xl:text-[86px] font-normal uppercase tracking-wide text-white leading-[0.88] drop-shadow-xl"
+                  className="text-4xl sm:text-6xl md:text-7xl xl:text-[78px] font-normal uppercase tracking-wide text-white leading-[0.88] drop-shadow-xl"
                   style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
                 >
                   {activePill.line2}
@@ -278,36 +263,67 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
           </div>
         </div>
 
-        {/* Bottom Split: "BENEFITS YOU GET BY WORKING WITH ME" */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start pt-4 px-3 sm:px-7 md:px-10 lg:px-14">
+        {/* LOWER 3-COLUMN SECTION (Left Thumbnail Under Cutout | Center Heading + CTA | Right 3 Stacked Benefits) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-4 sm:pt-5">
+          {/* Column 1 (Left ~33%): Rounded Preview Thumbnail sitting directly under the White Cutout Step */}
+          <div className="lg:col-span-4 px-1 sm:px-0">
+            <motion.div
+              style={{ scale: thumbScale }}
+              onClick={onInquire}
+              className="relative rounded-[20px] sm:rounded-[24px] overflow-hidden aspect-[16/10] bg-[#141414] border border-[#e5e2da] group cursor-pointer shadow-md"
+            >
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activePill.id}
+                  src={activePill.cornerImage}
+                  alt={activePill.cornerTitle}
+                  loading="lazy"
+                  decoding="async"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+              </AnimatePresence>
+              <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-[#191817] flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </motion.div>
+          </div>
+
+          {/* Column 2 (Center ~33%): "BENEFITS YOU CAN GET BY USING MY SERVICES" + Pill CTA */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.25 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 space-y-5"
+            className="lg:col-span-4 flex flex-col justify-between h-full space-y-6 lg:py-2 px-1 sm:px-2"
           >
             <h3
-              className="text-3xl sm:text-5xl md:text-6xl font-normal uppercase tracking-wide text-[#191817] leading-[0.98]"
+              className="text-3xl sm:text-4xl xl:text-[44px] font-normal uppercase tracking-wide text-[#191817] leading-[0.98]"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
             >
               Benefits You
               <br />
-              Can Get By
+              Can Get By Using
               <br />
-              Using My Services
+              My Services
             </h3>
-            <button
-              type="button"
-              onClick={onInquire}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#191817] text-[#191817] hover:bg-[#191817] hover:text-white font-sans text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-200 cursor-pointer group"
-            >
-              <span>Start a Project</span>
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+            <div>
+              <button
+                type="button"
+                onClick={onInquire}
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#191817] text-[#191817] hover:bg-[#191817] hover:text-white font-sans text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-200 cursor-pointer group"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </button>
+            </div>
           </motion.div>
 
-          <div className="lg:col-span-7 divide-y divide-[#efece3]">
+          {/* Column 3 (Right ~33%): 3 Stacked Benefit Items */}
+          <div className="lg:col-span-4 divide-y divide-[#efece3] px-1 sm:px-0">
             {CLIENT_BENEFITS.map((benefit, idx) => (
               <motion.div
                 key={benefit.title}
@@ -315,9 +331,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="py-5 sm:py-6 first:pt-0 last:pb-0 flex items-start gap-4 sm:gap-5 group"
+                className="py-4 sm:py-5 first:pt-0 last:pb-0 flex items-start gap-4 group"
               >
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[#f4f1ea] border border-[#e5e2da] shrink-0 shadow-xs">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-[#f4f1ea] border border-[#e5e2da] shrink-0 shadow-xs">
                   <img
                     src={benefit.thumb}
                     alt={benefit.title}
@@ -326,14 +342,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
-                <div className="space-y-1 pt-0.5">
+                <div className="space-y-1">
                   <h4
-                    className="text-lg sm:text-2xl font-normal uppercase tracking-wide text-[#191817]"
+                    className="text-base sm:text-lg font-normal uppercase tracking-wide text-[#191817] leading-tight"
                     style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
                   >
                     {benefit.title}
                   </h4>
-                  <p className="text-xs sm:text-sm md:text-base text-[#5a5750] leading-relaxed font-sans">
+                  <p className="text-xs sm:text-[13px] text-[#5a5750] leading-relaxed font-sans">
                     {benefit.detail}
                   </p>
                 </div>

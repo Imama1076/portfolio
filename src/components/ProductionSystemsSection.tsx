@@ -28,12 +28,12 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
   const gridRef = useRef<HTMLDivElement>(null);
 
   const cardHeights = [
-    'h-[370px] sm:h-[450px] lg:h-[520px]',
-    'h-[330px] sm:h-[395px] lg:h-[445px]',
-    'h-[270px] sm:h-[310px] lg:h-[345px]',
+    'h-[320px] sm:h-[360px] lg:h-[390px]',
+    'h-[320px] sm:h-[360px] lg:h-[390px]',
+    'h-[320px] sm:h-[360px] lg:h-[390px]',
   ];
 
-  // Continuous scroll-scrubbed staircase & header motion (reverses cleanly on scroll up/down)
+  // Continuous scroll-scrubbed staircase & header motion (uniform heights, descending stair offsets)
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -81,21 +81,20 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
 
       mm.add('(min-width: 1024px)', () => {
         cards.forEach((card, idx) => {
-          const startY = 50 + idx * 44;
-          const endY = idx === 0 ? -10 : idx === 1 ? -4 : 6;
+          const startY = 44 + idx * 36;
 
           gsap.fromTo(
             card,
-            { opacity: 0.22, y: startY, scale: 0.94 },
+            { opacity: 0.25, y: startY, scale: 0.95 },
             {
               opacity: 1,
-              y: endY,
+              y: 0,
               scale: 1,
               ease: 'none',
               scrollTrigger: {
                 trigger: gridRef.current || card,
                 start: 'top 92%',
-                end: 'center 45%',
+                end: 'center 48%',
                 scrub: 0.85,
               },
             }
@@ -188,10 +187,10 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
           </div>
         </div>
 
-        {/* 3-Column Staircase Descending Cards (Step 1 High -> Step 2 Mid -> Step 3 Lower Right) */}
+        {/* 3-Column Uniform-Height Staircase Cards (Equal heights, clean descending step offsets) */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start pt-2 pb-4"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start pt-2 pb-10 lg:pb-16"
         >
           {CASE_STUDIES.map((study, idx) => {
             const heightClass = cardHeights[idx] || cardHeights[0];
@@ -200,7 +199,7 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
               <div
                 key={study.id}
                 className={`staircase-project-card flex flex-col will-change-transform ${
-                  idx === 1 ? 'lg:mt-16' : idx === 2 ? 'lg:mt-40 md:col-span-2 lg:col-span-1' : 'lg:mt-0'
+                  idx === 1 ? 'lg:mt-12' : idx === 2 ? 'lg:mt-24 md:col-span-2 lg:col-span-1' : 'lg:mt-0'
                 }`}
               >
                 <article

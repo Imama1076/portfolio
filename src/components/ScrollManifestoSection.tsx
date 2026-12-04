@@ -54,28 +54,22 @@ export const ScrollManifestoSection: React.FC = () => {
   return (
     <section
       ref={containerRef}
-      className="w-full bg-black bg-fixed bg-cover bg-center text-white relative py-24 sm:py-32 md:py-40 border-y border-neutral-900 overflow-hidden select-none"
+      className="w-full bg-black bg-fixed text-white relative py-24 sm:py-32 md:py-40 border-y border-neutral-900 overflow-hidden select-none"
       style={{
         backgroundColor: '#000000',
-        backgroundImage: 'url("./assets/editorial/arch-mono.jpg")',
+        backgroundImage:
+          'radial-gradient(ellipse 68% 58% at 50% 45%, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.015) 42%, rgba(0,0,0,1) 78%)',
         backgroundAttachment: 'fixed',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center center',
       }}
       id="manifesto"
     >
-      {/* Dark architectural scrim so fixed backdrop movement stands out while keeping white text razor-sharp */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-black/78"
-        aria-hidden="true"
-      />
-
       {/* Subtle particle field behind scroll statement */}
       <ParticleField density={26} tone="light" />
 
-      {/* Subtle ambient vignette */}
+      {/* Subtle fixed ambient vignette (pure black, zero photo) */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(255,255,255,0.03),rgba(0,0,0,0.65)_75%)]"
+        className="pointer-events-none absolute inset-0 bg-fixed bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.025),rgba(0,0,0,0.92)_75%)]"
+        style={{ backgroundAttachment: 'fixed' }}
         aria-hidden="true"
       />
 
