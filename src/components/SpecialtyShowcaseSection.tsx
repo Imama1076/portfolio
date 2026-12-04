@@ -201,8 +201,14 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
             </motion.div>
           </div>
 
-          {/* Center Interactive Typographic Stack */}
-          <div className="lg:col-span-6 flex flex-col items-center text-center space-y-1 sm:space-y-1.5">
+          {/* Center Interactive Typographic Stack (Smooth Top-Down Entrance) */}
+          <motion.div
+            initial={{ opacity: 0, y: -24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 flex flex-col items-center text-center space-y-1 sm:space-y-1.5 will-change-transform"
+          >
             {SPECIALTIES.map((item, idx) => {
               const isActive = idx === activeIdx;
               return (
@@ -232,7 +238,7 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
                 </button>
               );
             })}
-          </div>
+          </motion.div>
 
           {/* Right Flanking Cards */}
           <div className="hidden lg:flex lg:col-span-3 flex-col gap-12 items-end">

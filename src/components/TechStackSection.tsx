@@ -33,25 +33,31 @@ export const TechStackSection: React.FC = () => {
       className="w-full bg-[#080808] text-white border-y border-[#1c1917] py-16 sm:py-20 md:py-28 overflow-hidden relative select-none"
     >
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24 mb-10 sm:mb-14 md:mb-16 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-800/80 pb-6"
-        >
-          <div className="space-y-2.5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-800/80 pb-6">
+          <motion.div
+            initial={{ opacity: 0, x: -48 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-2.5 will-change-transform"
+          >
             <h2
               className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light uppercase tracking-wide text-white leading-none"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 300 }}
             >
               TECH STACK &amp; SKILLS
             </h2>
-          </div>
-          <p className="text-xs sm:text-sm text-neutral-400 max-w-sm font-sans leading-relaxed md:text-right">
+          </motion.div>
+          <motion.p
+            initial={{ opacity: 0, x: 48 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.7, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+            className="text-xs sm:text-sm text-neutral-400 max-w-sm font-sans leading-relaxed md:text-right will-change-transform"
+          >
             WordPress, Elementor &amp; WooCommerce at the core — backed by HTML, CSS, JavaScript, PHP, Laravel &amp; MySQL.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
       </div>
 
       {/* Marquee Display with graceful horizontal edge fade */}

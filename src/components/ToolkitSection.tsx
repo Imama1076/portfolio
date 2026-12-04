@@ -36,15 +36,15 @@ export const ToolkitSection: React.FC = () => {
       />
 
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24 relative z-10">
-        {/* Top Header Statement */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12 sm:mb-16 md:mb-24"
-        >
-          <div className="lg:col-span-8 space-y-4 text-left">
+        {/* Top Header Statement: Opposite Left/Right Split Slide */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12 sm:mb-16 md:mb-24">
+          <motion.div
+            initial={{ opacity: 0, x: -56 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-8 space-y-4 text-left will-change-transform"
+          >
             <h2
               className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light uppercase tracking-wide text-white leading-[1.15] sm:leading-[1.12] md:leading-[1.08]"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 300 }}
@@ -55,14 +55,20 @@ export const ToolkitSection: React.FC = () => {
               <br />
               &amp; Real Results.
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-4 text-left lg:text-right pb-2">
+          <motion.div
+            initial={{ opacity: 0, x: 56 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 text-left lg:text-right pb-2 will-change-transform"
+          >
             <p className="text-sm sm:text-base md:text-lg text-neutral-300 font-sans leading-relaxed border-l-2 lg:border-l-0 lg:border-r-2 border-white pl-4 lg:pl-0 lg:pr-4 py-1">
               &ldquo;Crafted with precision, sleek modern design, and optimized performance to elevate your brand and deliver real results.&rdquo;
             </p>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
 
       {/* Tilted Ticker Ribbons */}

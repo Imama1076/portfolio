@@ -86,13 +86,13 @@ export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
 
       {/* Top Split Row: Full-width composition with bigger, readable side text & animated metric counters */}
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10 mt-1 sm:mt-2">
-        {/* Top-Left: Larger Value Statement + Pill CTA */}
+        {/* Top-Left: Slides in from Left */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: -56 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-4 space-y-4 text-left"
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-4 space-y-4 text-left will-change-transform"
         >
           <p className="text-base sm:text-lg md:text-[20px] font-mono uppercase tracking-[0.1em] text-[#191817] font-semibold leading-snug max-w-md">
             Launch your next website with trusted WordPress &amp; web solutions.
@@ -124,13 +124,13 @@ export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
           />
         </div>
 
-        {/* Top-Right: Larger Stacked Studio Heading + Animated Counting Timer Metrics */}
+        {/* Top-Right: Slides in from Right + Animated Metrics Counter */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: 56 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-4 flex flex-col lg:items-end text-left lg:text-right space-y-5"
+          transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-4 flex flex-col lg:items-end text-left lg:text-right space-y-5 will-change-transform"
         >
           <div>
             <h2
@@ -165,11 +165,11 @@ export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
       {/* Bottom Area: Floating Trust Cards Lifted Slightly + Giant Edge-to-Edge "TRUSTED BY BRANDS" Text */}
       <div className="w-full relative z-10 space-y-6 sm:space-y-8 mt-auto pt-8 sm:pt-10 lg:pt-6">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-end gap-3 -translate-y-1 sm:-translate-y-3"
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-end gap-3 -translate-y-1 sm:-translate-y-3 will-change-transform"
         >
           <div className="rounded-2xl bg-[#191817] text-white px-5 py-3.5 shadow-xl flex-1 sm:flex-none min-w-[165px]">
             <div className="flex items-center justify-between mb-1">
@@ -204,14 +204,20 @@ export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
           </div>
         </motion.div>
 
-        <div className="overflow-hidden w-full border-t border-[#e5e2da] pt-3">
+        <motion.div
+          initial={{ opacity: 0, y: 42 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="overflow-hidden w-full border-t border-[#e5e2da] pt-3 will-change-transform"
+        >
           <h3
             className="text-[13.5vw] sm:text-[12.5vw] md:text-[11.8vw] font-normal uppercase text-[#191817] leading-[0.86] tracking-tight text-center w-full whitespace-nowrap select-none"
             style={{ fontFamily: '"Bebas Neue", "Antonio", "Oswald", sans-serif' }}
           >
             TRUSTED BY BRANDS
           </h3>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

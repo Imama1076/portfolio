@@ -161,9 +161,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
             </div>
           </div>
 
-          {/* MIDDLE BAND: Line 1 on Left aligned side-by-side with Subtext & Pills on Right */}
+          {/* MIDDLE BAND: Line 1 enters from Left while Subtext & Pills enter from Right */}
           <div className="relative z-10 px-5 sm:px-8 md:px-10 pt-16 sm:pt-24 lg:pt-36 pb-6 sm:pb-8 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-end">
-            <div className="lg:col-span-6 order-2 lg:order-1">
+            <motion.div
+              initial={{ opacity: 0, x: -42 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 order-2 lg:order-1 will-change-transform"
+            >
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${activePill.id}-l1`}
@@ -177,9 +183,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                   {activePill.line1}
                 </motion.h2>
               </AnimatePresence>
-            </div>
+            </motion.div>
 
-            <div className="lg:col-span-6 order-1 lg:order-2 space-y-3 lg:pl-4">
+            <motion.div
+              initial={{ opacity: 0, x: 42 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 order-1 lg:order-2 space-y-3 lg:pl-4 will-change-transform"
+            >
               <p className="text-xs sm:text-sm text-neutral-200 max-w-md leading-relaxed font-sans drop-shadow">
                 {activePill.subtext}
               </p>
@@ -202,13 +214,19 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                   );
                 })}
               </div>
-            </div>
+            </motion.div>
           </div>
 
-          {/* BOTTOM CUTOUT ROW: Compact White Notch Left (Title + Desc + Monogram Badges) & Giant Line 2 Right */}
+          {/* BOTTOM CUTOUT ROW: Compact White Notch Left (from Left) & Giant Line 2 Right (from Right) */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-end">
             {/* Bottom-Left White Cutout Step */}
-            <div className="lg:col-span-4 relative bg-white text-[#191817] rounded-2xl lg:rounded-none lg:rounded-tr-[28px] m-3 lg:m-0 pt-6 pr-5 sm:pr-6 pb-4 lg:pb-5 pl-4 sm:pl-5 lg:pl-3 order-2 lg:order-1">
+            <motion.div
+              initial={{ opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-4 relative bg-white text-[#191817] rounded-2xl lg:rounded-none lg:rounded-tr-[28px] m-3 lg:m-0 pt-6 pr-5 sm:pr-6 pb-4 lg:pb-5 pl-4 sm:pl-5 lg:pl-3 order-2 lg:order-1 will-change-transform"
+            >
               <div
                 className="hidden lg:block pointer-events-none absolute bottom-full left-0 w-7 h-7"
                 style={{
@@ -242,10 +260,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
               <p className="text-xs text-[#5a5750] leading-relaxed font-sans mt-2.5">
                 {activePill.cornerDesc}
               </p>
-            </div>
+            </motion.div>
 
-            {/* Bottom-Right Dark Extension: Giant Line 2 Right Beside Cutout & Directly Under Pills */}
-            <div className="lg:col-span-8 px-5 sm:px-8 md:px-10 pt-0 pb-6 sm:pb-10 lg:pt-4 lg:pb-16 lg:pl-6 flex items-end justify-start text-left order-1 lg:order-2">
+            {/* Bottom-Right Dark Extension: Giant Line 2 slides from Right */}
+            <motion.div
+              initial={{ opacity: 0, x: 42 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-8 px-5 sm:px-8 md:px-10 pt-0 pb-6 sm:pb-10 lg:pt-4 lg:pb-16 lg:pl-6 flex items-end justify-start text-left order-1 lg:order-2 will-change-transform"
+            >
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={`${activePill.id}-l2`}
@@ -259,14 +283,20 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                   {activePill.line2}
                 </motion.h2>
               </AnimatePresence>
-            </div>
+            </motion.div>
           </div>
         </div>
 
-        {/* LOWER 3-COLUMN SECTION (Left Thumbnail Under Cutout | Center Heading + CTA | Right 3 Stacked Benefits) */}
+        {/* LOWER 3-COLUMN SECTION (Left Thumbnail | Center Benefits Heading slightly down & CTA lifted up | Right Stacked Benefits lowered evenly) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-5 sm:pt-6">
-          {/* Column 1 (Left ~33%): Rounded Preview Thumbnail sitting directly under the White Cutout Step */}
-          <div className="lg:col-span-4 px-1 sm:px-0">
+          {/* Column 1 (Left ~33%): Rounded Preview Thumbnail enters from Left */}
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 px-1 sm:px-0 will-change-transform"
+          >
             <motion.div
               style={{ scale: thumbScale }}
               onClick={onInquire}
@@ -290,15 +320,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </motion.div>
-          </div>
+          </motion.div>
 
-          {/* Column 2 (Center ~33%): "BENEFITS YOU CAN GET BY USING MY SERVICES" + Pill CTA */}
+          {/* Column 2 (Center ~33%): Heading stepped slightly down + CTA pulled cleanly upward per red arrows */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.25 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4 flex flex-col justify-between h-full space-y-5 lg:py-1 px-1 sm:px-2"
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 flex flex-col justify-start space-y-5 lg:pt-7 px-1 sm:px-2 will-change-transform"
           >
             <h3
               className="text-3xl sm:text-4xl xl:text-[42px] font-normal uppercase tracking-wide text-[#191817] leading-[0.98]"
@@ -322,16 +352,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
             </div>
           </motion.div>
 
-          {/* Column 3 (Right ~33%): 3 Stacked Benefit Items */}
-          <div className="lg:col-span-4 divide-y divide-[#efece3] px-1 sm:px-0">
+          {/* Column 3 (Right ~33%): 3 Stacked Benefit Items shifted cleanly down + staggered slide from Right */}
+          <div className="lg:col-span-4 divide-y divide-[#efece3] lg:pt-7 px-1 sm:px-0">
             {CLIENT_BENEFITS.map((benefit, idx) => (
               <motion.div
                 key={benefit.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="py-3.5 sm:py-4 first:pt-0 last:pb-0 flex items-start gap-3.5 group"
+                initial={{ opacity: 0, x: 36 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="py-3.5 sm:py-4 first:pt-0 last:pb-0 flex items-start gap-3.5 group will-change-transform"
               >
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-[#f4f1ea] border border-[#e5e2da] shrink-0 shadow-xs">
                   <img

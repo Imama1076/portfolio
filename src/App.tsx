@@ -8,7 +8,6 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { NarrativeSection } from './components/NarrativeSection';
 import { ScrollManifestoSection } from './components/ScrollManifestoSection';
-import { SignatureCraftSection } from './components/SignatureCraftSection';
 import { ProductionSystemsSection } from './components/ProductionSystemsSection';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -16,7 +15,7 @@ import { useSmoothScroll, getLenis } from './hooks/useSmoothScroll';
 import { CASE_STUDIES } from './data/portfolioData';
 import { CaseStudy, SecondaryProject } from './types';
 
-// Lazy-loaded lower sections for fast initial paint & smooth scrolling
+// Lazy-loaded lower sections for fast initial load & smooth performance
 const MoreProjectsSection = lazy(() =>
   import('./components/MoreProjectsSection').then((m) => ({ default: m.MoreProjectsSection }))
 );
@@ -25,6 +24,9 @@ const ServicesSection = lazy(() =>
 );
 const TechStackSection = lazy(() =>
   import('./components/TechStackSection').then((m) => ({ default: m.TechStackSection }))
+);
+const SignatureCraftSection = lazy(() =>
+  import('./components/SignatureCraftSection').then((m) => ({ default: m.SignatureCraftSection }))
 );
 const ToolkitSection = lazy(() =>
   import('./components/ToolkitSection').then((m) => ({ default: m.ToolkitSection }))
@@ -70,7 +72,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* Main Content Sections: User-Specified Flow */}
+      {/* Main Content Sections: Strict Alternating Flow per User Order */}
       <main className="relative z-10 w-full bg-white flex-grow shadow-[0_-25px_60px_rgba(0,0,0,0.5)]">
         {/* 01 [WHITE] About Me + Giant AF Logo & Expandable Core Stack Card */}
         <NarrativeSection />
@@ -78,21 +80,21 @@ export default function App() {
         {/* 02 [BLACK] Letter-by-Letter Custom Websites Statement */}
         <ScrollManifestoSection />
 
-        {/* 03 [IVORY] Giant AF Logo, Metrics & Trusted By Brands */}
-        <SignatureCraftSection onExploreWork={() => scrollToSection('work')} />
-
-        {/* 04 [WHITE TRUST BAR -> BLACK] Featured Projects Staircase */}
+        {/* 03 [WHITE TRUST BAR -> BLACK] Featured Projects Staircase */}
         <ProductionSystemsSection onSelectCaseStudy={setSelectedProject} />
 
         <Suspense fallback={<div className="w-full py-24 bg-white" />}>
-          {/* 05 [WHITE] More Projects Carousel */}
+          {/* 04 [WHITE] More Projects Carousel */}
           <MoreProjectsSection onSelectProject={setSelectedProject} />
 
-          {/* 06 [BLACK -> WHITE] Services Cutout Bento & Benefits */}
+          {/* 05 [BLACK -> WHITE] Services Cutout Bento & Benefits */}
           <ServicesSection onInquire={() => scrollToSection('contact')} />
 
-          {/* 07 [BLACK] Tech Stack & Skills Marquee */}
+          {/* 06 [BLACK] Tech Stack & Skills Marquee */}
           <TechStackSection />
+
+          {/* 07 [IVORY] Giant AF Logo, Metrics & Trusted By Brands (Right after Tech Stack) */}
+          <SignatureCraftSection onExploreWork={() => scrollToSection('work')} />
 
           {/* 08 [BLACK] Engineering Standards & Tilted Ribbons */}
           <ToolkitSection />

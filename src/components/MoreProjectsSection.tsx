@@ -21,25 +21,31 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
   return (
     <section className="w-full bg-white border-b border-[#e5e2da] py-16 sm:py-20 md:py-28 select-none" id="more-projects">
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 md:mb-14 pb-6 border-b border-[#e5e2da] gap-4 sm:gap-6"
-        >
-          <div className="space-y-2.5">
+        {/* Section Header: Opposite Left/Right Split Slide */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 md:mb-14 pb-6 border-b border-[#e5e2da] gap-4 sm:gap-6">
+          <motion.div
+            initial={{ opacity: 0, x: -44 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-2.5 will-change-transform"
+          >
             <h2
               className="text-4xl sm:text-6xl md:text-7xl font-light uppercase tracking-wide text-[#191817] leading-none"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 300 }}
             >
               More Projects
             </h2>
-          </div>
+          </motion.div>
 
           {/* Navigation Scroll Buttons */}
-          <div className="flex items-center gap-2 sm:gap-3 self-end sm:self-auto">
+          <motion.div
+            initial={{ opacity: 0, x: 44 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.65, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+            className="flex items-center gap-2 sm:gap-3 self-end sm:self-auto will-change-transform"
+          >
             <button
               type="button"
               onClick={() => handleScroll('left')}
@@ -56,8 +62,8 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
             >
               <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* Horizontal Scrolling Card Track: Fully responsive card width */}
         <div
