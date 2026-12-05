@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, Clock, ShieldCheck } from 'lucide-react';
+import { ParticleLogoCanvas } from './ParticleLogoCanvas';
 
 interface SignatureCraftSectionProps {
   onExploreWork?: () => void;
@@ -69,30 +70,29 @@ export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
       ref={sectionRef}
       className="w-full lg:min-h-screen bg-[#fbf9f5] text-[#191817] border-y border-[#e5e2da] relative overflow-hidden px-5 sm:px-10 md:px-14 lg:px-20 xl:px-24 pt-14 sm:pt-16 lg:pt-20 pb-6 sm:pb-8 flex flex-col justify-between select-none"
     >
-      {/* Monumental Centered Transparent AF Logo Backdrop on Desktop */}
+      {/* Monumental Centered 3D Scroll-Assembled Particle AF Logo Backdrop on Desktop */}
       <motion.div
         style={{ scale: logoScale }}
-        className="hidden lg:flex pointer-events-none absolute inset-0 items-center justify-center z-0"
-        aria-hidden="true"
+        className="hidden lg:flex absolute inset-x-0 top-12 bottom-32 items-center justify-center z-0 pointer-events-auto"
       >
-        <img
-          src="./assets/af-logo.png"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="w-[380px] xl:w-[460px] h-auto object-contain opacity-90 -translate-y-6 select-none"
-        />
+        <div className="w-[520px] xl:w-[600px] h-[380px] xl:h-[430px] -translate-y-4">
+          <ParticleLogoCanvas
+            scrollProgress={scrollYProgress}
+            colorScheme="dark-ink"
+            maxLogoWidth={480}
+          />
+        </div>
       </motion.div>
 
       {/* Top Split Row: Full-width composition with bigger, readable side text & animated metric counters */}
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10 mt-1 sm:mt-2">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10 mt-1 sm:mt-2 pointer-events-none">
         {/* Top-Left: Slides in from Left */}
         <motion.div
           initial={{ opacity: 0, x: -56 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-4 space-y-4 text-left will-change-transform"
+          className="lg:col-span-4 space-y-4 text-left will-change-transform pointer-events-auto"
         >
           <p className="text-base sm:text-lg md:text-[20px] font-mono uppercase tracking-[0.1em] text-[#191817] font-semibold leading-snug max-w-md">
             Launch your next website with trusted WordPress &amp; web solutions.
@@ -110,17 +110,15 @@ export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
           </button>
         </motion.div>
 
-        {/* Center Spacer over Giant AF Logo (Desktop) */}
+        {/* Center Spacer over 3D AF Particle Logo (Desktop) */}
         <div className="hidden lg:block lg:col-span-4" />
 
-        {/* Mobile/Tablet Centered AF Monogram Logo */}
-        <div className="lg:hidden flex items-center justify-center py-4">
-          <img
-            src="./assets/af-logo.png"
-            alt="AF Monogram"
-            loading="lazy"
-            decoding="async"
-            className="w-[210px] sm:w-[270px] h-auto object-contain opacity-95 select-none"
+        {/* Mobile/Tablet Centered 3D AF Particle Sculpture */}
+        <div className="lg:hidden flex items-center justify-center py-2 h-[240px] sm:h-[290px] w-full pointer-events-auto">
+          <ParticleLogoCanvas
+            scrollProgress={scrollYProgress}
+            colorScheme="dark-ink"
+            maxLogoWidth={290}
           />
         </div>
 
@@ -130,7 +128,7 @@ export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-4 flex flex-col lg:items-end text-left lg:text-right space-y-5 will-change-transform"
+          className="lg:col-span-4 flex flex-col lg:items-end text-left lg:text-right space-y-5 will-change-transform pointer-events-auto"
         >
           <div>
             <h2

@@ -2,43 +2,60 @@ import React, { useEffect, useRef } from 'react';
 import { MotionValue } from 'motion/react';
 
 interface ParticleLogoCanvasProps {
-  scrollProgress: MotionValue<number>;
+  /** Scroll-driven progress (0..1). Used when assemblyProgress is undefined. */
+  scrollProgress?: MotionValue<number>;
+  /** Explicit numeric assembly progress (0..1) for timed sequences such as Preloader. */
+  assemblyProgress?: number;
+  /** Dynamic scale multiplier for zoom/scale transitions once assembled. */
+  scaleMultiplier?: number;
+  /** Color theme: 'dark-ink' on white/ivory surfaces, 'light-glow' on dark obsidian backgrounds. */
+  colorScheme?: 'dark-ink' | 'light-glow';
+  /** Maximum logo width inside the canvas bounds. */
+  maxLogoWidth?: number;
   className?: string;
 }
 
 interface LogoParticle {
-  // Scattered 3D position
   sx: number;
   sy: number;
   sz: number;
-  // Assembled 3D logo coordinate (tx, ty relative to center, tz extrusion depth)
   tx: number;
   ty: number;
   tz: number;
-  // Current damped position
   cx: number;
   cy: number;
   cz: number;
-  // Visual metadata
   size: number;
-  tone: number; // 0 (deep obsidian) .. 255 (light highlight)
+  tone: number;
   phase: number;
-  orbitRadius: number;
 }
 
 export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
   scrollProgress,
+  assemblyProgress,
+  scaleMultiplier = 1,
+  colorScheme = 'dark-ink',
+  maxLogoWidth = 540,
   className = '',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerRef = useRef({ x: 0, y: 0, active: false, normX: 0, normY: 0 });
-  const latestProgressRef = useRef(0);
+  const latestScrollRef = useRef(0);
+  const explicitAssemblyRef = useRef<number | undefined>(assemblyProgress);
+  const scaleRef = useRef(scaleMultiplier);
+  const schemeRef = useRef(colorScheme);
+  const maxWidthRef = useRef(maxLogoWidth);
+
+  explicitAssemblyRef.current = assemblyProgress;
+  scaleRef.current = scaleMultiplier;
+  schemeRef.current = colorScheme;
+  maxWidthRef.current = maxLogoWidth;
 
   useEffect(() => {
-    // Keep synced with parent motion scroll value without re-rendering React
-    latestProgressRef.current = scrollProgress.get();
+    if (!scrollProgress) return;
+    latestScrollRef.current = scrollProgress.get();
     const unsubscribe = scrollProgress.on('change', (v) => {
-      latestProgressRef.current = v;
+      latestScrollRef.current = v;
     });
     return () => unsubscribe();
   }, [scrollProgress]);
@@ -56,9 +73,9 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
     let particles: LogoParticle[] = [];
     let isDisposed = false;
 
-    const buildParticlesFromLogo = (img: HTMLImageElement, targetWidth: number, targetHeight: number) => {
+    const buildParticlesFromLogo = (img: HTMLImageElement, targetWidth: number) => {
       const offscreen = document.createElement('canvas');
-      const sampleScale = 140; // Fast & dense 3D lattice grid
+      const sampleScale = 148;
       const aspect = img.naturalWidth / Math.max(1, img.naturalHeight);
       const drawW = sampleScale;
       const drawH = Math.round(sampleScale / aspect);
@@ -71,11 +88,12 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
       octx.drawImage(img, 0, 0, drawW, drawH);
 
       const pixels = octx.getImageData(0, 0, drawW, drawH).data;
-      const logoRenderW = Math.min(targetWidth * 0.96, 540);
+      const logoRenderW = Math.min(targetWidth * 0.92, maxWidthRef.current);
       const logoRenderH = logoRenderW / aspect;
 
       const generated: LogoParticle[] = [];
       const step = targetWidth < 420 ? 3 : 2;
+      const isLightGlow = schemeRef.current === 'light-glow';
 
       for (let y = 0; y < drawH; y += step) {
         for (let x = 0; x < drawW; x += step) {
@@ -87,28 +105,38 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
             const tx = normX * logoRenderW;
             const ty = normY * logoRenderH;
 
-            // Assign volumetric 3D extrusion layers (front face + sculpted depth side walls)
+            // Rich volumetric 3D extrusion layers front-to-back
             const depthLayer = Math.random();
-            const tz = (depthLayer - 0.5) * 44;
+            const tz = (depthLayer - 0.5) * 54;
 
-            // Disperse wildly in 3D space when scroll progress is at edges
-            const angle = Math.atan2(normY, normX) + (Math.random() - 0.5) * 2.2;
-            const dist = 160 + Math.random() * 260;
+            const angle = Math.atan2(normY, normX) + (Math.random() - 0.5) * 2.4;
+            const dist = 170 + Math.random() * 280;
+
+            const tone = isLightGlow
+              ? depthLayer > 0.6
+                ? 255
+                : depthLayer > 0.3
+                ? 215
+                : 145
+              : depthLayer > 0.6
+              ? 14
+              : depthLayer > 0.3
+              ? 46
+              : 108;
 
             generated.push({
               sx: Math.cos(angle) * dist,
-              sy: Math.sin(angle) * dist + (Math.random() - 0.5) * 140,
-              sz: (Math.random() - 0.5) * 420,
+              sy: Math.sin(angle) * dist + (Math.random() - 0.5) * 150,
+              sz: (Math.random() - 0.5) * 440,
               tx,
               ty,
               tz,
               cx: Math.cos(angle) * dist,
               cy: Math.sin(angle) * dist,
-              cz: (Math.random() - 0.5) * 320,
-              size: depthLayer > 0.65 ? 2.5 : depthLayer > 0.3 ? 2.0 : 1.5,
-              tone: depthLayer > 0.6 ? 17 : depthLayer > 0.3 ? 48 : 110,
+              cz: (Math.random() - 0.5) * 360,
+              size: depthLayer > 0.65 ? 2.65 : depthLayer > 0.3 ? 2.1 : 1.55,
+              tone,
               phase: Math.random() * Math.PI * 2,
-              orbitRadius: 2 + Math.random() * 6,
             });
           }
         }
@@ -122,14 +150,14 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
 
     const updateSize = () => {
       const rect = canvas.getBoundingClientRect();
-      width = Math.max(280, Math.floor(rect.width));
-      height = Math.max(280, Math.floor(rect.height));
+      width = Math.max(260, Math.floor(rect.width));
+      height = Math.max(240, Math.floor(rect.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (img.complete && img.naturalWidth > 0) {
-        buildParticlesFromLogo(img, width, height);
+        buildParticlesFromLogo(img, width);
       }
     };
 
@@ -144,6 +172,7 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
     ro.observe(canvas);
 
     let smoothedAssembly = 0;
+    let smoothedScale = 1;
 
     const render = (timeMs: number) => {
       if (isDisposed) return;
@@ -152,68 +181,68 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
       ctx.clearRect(0, 0, width, height);
 
       if (particles.length > 0) {
-        // Compute bell-plateau assembly curve:
-        // Scroll progress 0.0 -> 0.35: particles spiral in & assemble into exact 3D AF shape!
-        // Scroll progress 0.35 -> 0.72: crisp locked 3D AF sculpture behind card
-        // Scroll progress 0.72 -> 1.0: gently dissolves upward/outward on scroll away
-        const raw = latestProgressRef.current;
+        const isTimed = explicitAssemblyRef.current !== undefined;
         let targetAssembly = 1;
-        if (raw < 0.32) {
-          targetAssembly = Math.max(0, Math.min(1, raw / 0.32));
-        } else if (raw > 0.74) {
-          targetAssembly = Math.max(0.15, 1 - (raw - 0.74) / 0.26);
+
+        if (isTimed) {
+          targetAssembly = Math.max(0, Math.min(1, explicitAssemblyRef.current || 0));
+        } else {
+          const raw = latestScrollRef.current;
+          if (raw < 0.32) {
+            targetAssembly = Math.max(0, Math.min(1, raw / 0.32));
+          } else if (raw > 0.76) {
+            targetAssembly = Math.max(0.18, 1 - (raw - 0.76) / 0.24);
+          }
         }
 
-        // Smooth cubic ease interpolation
         const easedTarget =
           targetAssembly < 0.5
             ? 4 * targetAssembly * targetAssembly * targetAssembly
             : 1 - Math.pow(-2 * targetAssembly + 2, 3) / 2;
 
-        smoothedAssembly += (easedTarget - smoothedAssembly) * 0.085;
+        smoothedAssembly += (easedTarget - smoothedAssembly) * (isTimed ? 0.14 : 0.085);
+        smoothedScale += (scaleRef.current - smoothedScale) * 0.14;
 
-        // Subtle interactive 3D rotation driven by pointer + ambient micro tilt
+        // 3D pointer tilt & smooth orbital rotation
         const targetRotY = pointerRef.current.active
-          ? pointerRef.current.normX * 0.32
-          : Math.sin(t * 0.7) * 0.14;
+          ? pointerRef.current.normX * 0.35
+          : Math.sin(t * 0.75) * 0.16;
         const targetRotX = pointerRef.current.active
-          ? -pointerRef.current.normY * 0.24
-          : Math.cos(t * 0.55) * 0.08;
+          ? -pointerRef.current.normY * 0.25
+          : Math.cos(t * 0.55) * 0.1;
 
         const cosY = Math.cos(targetRotY);
         const sinY = Math.sin(targetRotY);
         const cosX = Math.cos(targetRotX);
         const sinX = Math.sin(targetRotX);
 
-        const focalLength = 620;
+        const focalLength = 600;
         const centerX = width * 0.5;
-        const centerY = height * 0.48;
+        const centerY = height * 0.5;
+        const isLightGlow = schemeRef.current === 'light-glow';
 
-        // Sort coarsely or draw back-to-front highlights cleanly
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           const scatterWeight = 1 - smoothedAssembly;
 
-          // Swirling entry trajectory + micro breathing while assembled
-          const swirlAngle = scatterWeight * 2.1 + Math.sin(t * 1.4 + p.phase) * 0.12 * scatterWeight;
+          const swirlAngle = scatterWeight * 2.2 + Math.sin(t * 1.4 + p.phase) * 0.12 * scatterWeight;
           const swirlCos = Math.cos(swirlAngle);
           const swirlSin = Math.sin(swirlAngle);
 
           const baseScatteredX = p.sx * swirlCos - p.sy * swirlSin;
           const baseScatteredY = p.sx * swirlSin + p.sy * swirlCos;
 
-          const breathOffset = Math.sin(t * 1.8 + p.phase) * (1.2 + scatterWeight * 8);
+          const breathOffset = Math.sin(t * 1.8 + p.phase) * (1.1 + scatterWeight * 8);
 
-          const destX = p.tx * smoothedAssembly + baseScatteredX * scatterWeight + breathOffset * 0.5;
-          const destY = p.ty * smoothedAssembly + baseScatteredY * scatterWeight + Math.cos(t * 1.5 + p.phase) * 1.1;
+          const destX = (p.tx * smoothedAssembly + baseScatteredX * scatterWeight) * smoothedScale + breathOffset * 0.45;
+          const destY = (p.ty * smoothedAssembly + baseScatteredY * scatterWeight) * smoothedScale + Math.cos(t * 1.5 + p.phase) * 1.05;
           const destZ = p.tz * smoothedAssembly + p.sz * scatterWeight;
 
-          // Spring-like damping toward destination
-          p.cx += (destX - p.cx) * 0.14;
-          p.cy += (destY - p.cy) * 0.14;
-          p.cz += (destZ - p.cz) * 0.14;
+          const lerpSpeed = isTimed ? 0.18 : 0.14;
+          p.cx += (destX - p.cx) * lerpSpeed;
+          p.cy += (destY - p.cy) * lerpSpeed;
+          p.cz += (destZ - p.cz) * lerpSpeed;
 
-          // Interactive cursor repulsion when hovering near container
           if (pointerRef.current.active) {
             const dx = p.cx + centerX - pointerRef.current.x;
             const dy = p.cy + centerY - pointerRef.current.y;
@@ -232,16 +261,20 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
           const y2 = p.cy * cosX - z1 * sinX;
           const z2 = z1 * cosX + p.cy * sinX;
 
-          const perspective = focalLength / Math.max(120, focalLength + z2);
+          const perspective = focalLength / Math.max(110, focalLength + z2);
           const screenX = centerX + x1 * perspective;
           const screenY = centerY + y2 * perspective;
-          const dotRadius = Math.max(0.9, p.size * perspective);
+          const dotRadius = Math.max(0.95, p.size * perspective * (0.9 + Math.min(0.6, (smoothedScale - 1) * 0.35)));
 
-          // Alpha & monochrome 3D shading based on Z-depth + assembly state
-          const depthShade = Math.max(0.28, Math.min(0.95, 0.72 - z2 / 140));
-          const alpha = (0.35 + smoothedAssembly * 0.62) * depthShade;
+          const depthShade = Math.max(0.3, Math.min(1, 0.74 - z2 / 145));
+          const alpha = (0.38 + smoothedAssembly * 0.62) * depthShade;
 
-          ctx.fillStyle = `rgba(${p.tone}, ${p.tone}, ${p.tone + 4}, ${alpha.toFixed(3)})`;
+          if (isLightGlow) {
+            ctx.fillStyle = `rgba(${p.tone}, ${p.tone}, 255, ${alpha.toFixed(3)})`;
+          } else {
+            ctx.fillStyle = `rgba(${p.tone}, ${p.tone}, ${p.tone + 4}, ${alpha.toFixed(3)})`;
+          }
+
           ctx.beginPath();
           ctx.arc(screenX, screenY, dotRadius, 0, Math.PI * 2);
           ctx.fill();
@@ -286,7 +319,7 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
     <canvas
       ref={canvasRef}
       className={`w-full h-full block pointer-events-auto ${className}`}
-      aria-label="3D scroll-reactive AF particle logo"
+      aria-label="3D interactive AF particle logo"
     />
   );
 };
