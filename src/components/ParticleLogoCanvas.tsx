@@ -188,10 +188,10 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
           targetAssembly = Math.max(0, Math.min(1, explicitAssemblyRef.current || 0));
         } else {
           const raw = latestScrollRef.current;
-          if (raw < 0.32) {
-            targetAssembly = Math.max(0, Math.min(1, raw / 0.32));
-          } else if (raw > 0.76) {
-            targetAssembly = Math.max(0.18, 1 - (raw - 0.76) / 0.24);
+          if (raw < 0.25) {
+            targetAssembly = Math.max(0, Math.min(1, raw / 0.25));
+          } else if (raw > 0.78) {
+            targetAssembly = Math.max(0.18, 1 - (raw - 0.78) / 0.22);
           }
         }
 

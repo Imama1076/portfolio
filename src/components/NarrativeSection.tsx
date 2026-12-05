@@ -13,7 +13,6 @@ const TYPEWRITER_PHRASES = [
 
 export const NarrativeSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [isCardExpanded, setIsCardExpanded] = useState(false);
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [charCount, setCharCount] = useState(TYPEWRITER_PHRASES[0].length);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -98,73 +97,18 @@ export const NarrativeSection: React.FC = () => {
 
       <div className="w-full px-5 sm:px-10 md:px-14 lg:px-20 xl:px-24 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Side: Scroll-Assembled 3D Particle AF Logo BEHIND Interactive Frosted Card */}
+          {/* Left Side: Unobstructed 3D Scroll-Assembled Particle AF Logo */}
           <motion.div
             initial={{ opacity: 0, x: -72, scale: 0.96 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 order-2 lg:order-1 relative flex items-center justify-center py-20 sm:py-24 lg:py-28 min-h-[380px] sm:min-h-[460px]"
+            className="lg:col-span-5 order-2 lg:order-1 relative flex items-center justify-center min-h-[300px] sm:min-h-[380px] lg:min-h-[450px]"
           >
             {/* Interactive 3D Particle Sculpture that gathers into AF Logo shape on scroll */}
-            <div className="absolute -inset-x-6 -inset-y-8 sm:-inset-10 z-0 flex items-center justify-center pointer-events-auto">
-              <ParticleLogoCanvas scrollProgress={scrollYProgress} />
+            <div className="w-full h-[300px] sm:h-[380px] lg:h-[450px] flex items-center justify-center pointer-events-auto">
+              <ParticleLogoCanvas scrollProgress={scrollYProgress} maxLogoWidth={480} />
             </div>
-
-            {/* Foreground Interactive Frosted Glass Skills Container */}
-            <motion.button
-              type="button"
-              onClick={() => setIsCardExpanded((prev) => !prev)}
-              animate={{
-                scale: isCardExpanded ? 1.09 : 1,
-                y: isCardExpanded ? -6 : 0,
-              }}
-              whileHover={{ scale: isCardExpanded ? 1.1 : 1.025 }}
-              whileTap={{ scale: 0.985 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-              aria-pressed={isCardExpanded}
-              className={`relative z-10 w-full max-w-[340px] sm:max-w-[365px] bg-white/82 backdrop-blur-xl border rounded-2xl p-6 sm:p-7 space-y-5 text-left cursor-pointer transition-shadow duration-300 focus:outline-none ${
-                isCardExpanded
-                  ? 'border-[#111113] shadow-[0_32px_80px_-14px_rgba(17,17,19,0.28)]'
-                  : 'border-[#d6d3cb] shadow-[0_24px_60px_-15px_rgba(17,17,19,0.18)]'
-              }`}
-            >
-              <div className="border-b border-[#e6e4de] pb-3.5 flex items-center justify-between">
-                <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#71717a]">
-                  Core Stack &amp; Focus
-                </span>
-                <span className="text-[10px] font-mono text-[#71717a] uppercase tracking-wider">
-                  {isCardExpanded ? 'Zoomed' : 'Click'}
-                </span>
-              </div>
-
-              <div className="space-y-4 text-left">
-                <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#71717a]">
-                    CMS &amp; eCommerce
-                  </span>
-                  <p className="text-sm sm:text-base font-semibold text-[#111113] mt-0.5">
-                    WordPress, Elementor, WooCommerce
-                  </p>
-                </div>
-                <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#71717a]">
-                    CMS Solutions
-                  </span>
-                  <p className="text-sm sm:text-base font-semibold text-[#111113] mt-0.5">
-                    Business Websites, Online Stores, Custom Layouts
-                  </p>
-                </div>
-                <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#71717a]">
-                    Web Solutions &amp; AI
-                  </span>
-                  <p className="text-sm sm:text-base font-semibold text-[#111113] mt-0.5">
-                    AI-Powered Web Apps &amp; Interactive UI
-                  </p>
-                </div>
-              </div>
-            </motion.button>
           </motion.div>
 
           {/* Right Side: Unified Modern Typography & Live Typewriter Heading */}
