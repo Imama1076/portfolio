@@ -9,12 +9,6 @@ interface HeroProps {
   onContactClick?: () => void;
 }
 
-const CAPABILITY_TAGS = [
-  'WordPress Architecture',
-  'AI-Powered Web Apps',
-  'WooCommerce Stores',
-];
-
 const HERO_NAV_ITEMS = [
   { id: 'hero', label: 'Home' },
   { id: 'intro', label: 'About' },
@@ -135,12 +129,12 @@ export const Hero: React.FC<HeroProps> = ({
             />
           </div>
 
-          {/* Top-Right White Notch: Hire Me CTA + Mobile Drawer Trigger */}
-          <div className="relative bg-white text-[#111113] rounded-bl-[22px] sm:rounded-bl-[26px] pl-4 sm:pl-7 pb-2.5 sm:pb-3 pt-1.5 pr-2.5 sm:pr-4 flex items-center gap-2">
+          {/* Top-Right White Notch: Clean Fitting Hire Me CTA + Mobile Drawer Trigger */}
+          <div className="relative bg-white text-[#111113] rounded-bl-[22px] sm:rounded-bl-[26px] pl-4 sm:pl-6 pb-2.5 sm:pb-3 pt-1.5 pr-3 sm:pr-4 flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={onContactClick}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f7f6f2] hover:bg-[#111113] hover:text-white border border-[#e6e4de] text-[11px] sm:text-xs font-sans font-semibold text-[#111113] transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111113] hover:bg-neutral-800 text-white text-[11px] sm:text-xs font-sans font-semibold transition-all cursor-pointer whitespace-nowrap"
             >
               <span>Hire Me</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -194,24 +188,14 @@ export const Hero: React.FC<HeroProps> = ({
           )}
         </AnimatePresence>
 
-        {/* CENTER ARCHITECTURAL DISPLAY AREA */}
+        {/* CENTER ARCHITECTURAL DISPLAY AREA (Clean Name + Original 1-Line Specialty Subtitle Only) */}
         <div className="w-full px-5 sm:px-8 md:px-12 relative z-10 my-auto flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.65, delay: 0.08 }}
-            className="mb-3 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/12 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-300"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Available for Select Projects
-          </motion.div>
-
           <div className="overflow-hidden w-full">
             <motion.h1
               initial={{ y: '105%', opacity: 0 }}
               animate={isReady ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
-              transition={{ duration: 0.9, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[14.5vw] sm:text-[13vw] md:text-[12vw] lg:text-[152px] xl:text-[185px] font-normal uppercase leading-[0.88] tracking-tight text-center w-full whitespace-nowrap select-none"
+              transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[15vw] sm:text-[13.5vw] md:text-[12.5vw] lg:text-[158px] xl:text-[192px] font-normal uppercase leading-[0.88] tracking-tight text-center w-full whitespace-nowrap select-none"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
             >
               <span className="text-white">AMAMA </span>
@@ -221,28 +205,25 @@ export const Hero: React.FC<HeroProps> = ({
             </motion.h1>
           </div>
 
-          {/* Interactive Capability Micro-Chips */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-            transition={{ duration: 0.7, delay: 0.28 }}
-            className="mt-4 sm:mt-6 flex flex-wrap items-center justify-center gap-2"
+          {/* Original Crisp Single-Line Role Tagline Directly Below Name */}
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.75, delay: 0.25 }}
+            className="mt-5 sm:mt-6 text-neutral-300 text-xs sm:text-sm md:text-base lg:text-lg font-sans font-medium uppercase tracking-[0.14em] sm:tracking-[0.2em] max-w-4xl mx-auto leading-relaxed px-2 flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3 gap-y-1"
           >
-            {CAPABILITY_TAGS.map((tag) => (
-              <span
-                key={tag}
-                className="px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/12 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.15em] text-neutral-300"
-              >
-                {tag}
-              </span>
-            ))}
-          </motion.div>
+            <span>WordPress Developer</span>
+            <span className="text-neutral-600 font-bold" aria-hidden="true">|</span>
+            <span>AI-Powered Web Developer</span>
+            <span className="text-neutral-600 font-bold" aria-hidden="true">|</span>
+            <span>eCommerce &amp; CMS</span>
+          </motion.p>
         </div>
 
-        {/* BOTTOM L-SHAPED CUTOUT ROW (Same Iconic Bento Silhouette as ServicesSection) */}
+        {/* BOTTOM L-SHAPED CUTOUT ROW */}
         <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 items-end">
-          {/* Bottom-Left White Cutout Corner Step */}
-          <div className="lg:col-span-5 relative bg-white text-[#111113] rounded-2xl lg:rounded-none lg:rounded-tr-[28px] m-3 lg:m-0 pt-4 sm:pt-5 pr-5 sm:pr-7 pb-3 sm:pb-3.5 pl-4 sm:pl-5 lg:pl-3 flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:items-center lg:items-start xl:items-center justify-between gap-3 order-2 lg:order-1">
+          {/* Bottom-Left White Cutout Corner Step (Clean Heading + CTA, Mono Label Removed) */}
+          <div className="lg:col-span-5 relative bg-white text-[#111113] rounded-2xl lg:rounded-none lg:rounded-tr-[28px] m-3 lg:m-0 pt-5 sm:pt-6 pr-5 sm:pr-7 pb-3 sm:pb-4 pl-4 sm:pl-5 lg:pl-3 flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:items-center lg:items-start xl:items-center justify-between gap-3 order-2 lg:order-1">
             {/* Inverted radial fillets connecting seamlessly to white Hero border */}
             <div
               className="hidden lg:block pointer-events-none absolute bottom-full left-0 w-7 h-7"
@@ -257,17 +238,12 @@ export const Hero: React.FC<HeroProps> = ({
               }}
             />
 
-            <div className="space-y-1 text-left">
-              <span className="block text-[10px] font-mono uppercase tracking-[0.18em] text-[#71717a]">
-                WordPress &bull; AI Web &bull; CMS
-              </span>
-              <p
-                className="text-xl sm:text-2xl font-normal uppercase tracking-wide text-[#111113] leading-none"
-                style={{ fontFamily: '"Antonio", sans-serif' }}
-              >
-                Websites Engineered to Convert
-              </p>
-            </div>
+            <p
+              className="text-2xl sm:text-3xl font-normal uppercase tracking-wide text-[#111113] leading-none text-left"
+              style={{ fontFamily: '"Antonio", sans-serif' }}
+            >
+              Websites Engineered to Convert
+            </p>
 
             <button
               type="button"
