@@ -48,9 +48,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#09090b]/85 backdrop-blur-xl border-b border-white/10 py-3.5 sm:py-4 shadow-2xl'
-          : 'bg-transparent py-5 sm:py-6 md:py-7'
+        scrolled || mobileMenuOpen
+          ? 'bg-[#09090b]/88 backdrop-blur-xl border-b border-white/10 py-3.5 sm:py-4 shadow-2xl opacity-100 translate-y-0 pointer-events-auto'
+          : 'bg-transparent py-4 opacity-0 -translate-y-3 pointer-events-none'
       }`}
     >
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24 flex items-center justify-between gap-4">
