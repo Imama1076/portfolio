@@ -6,6 +6,7 @@
 import React, { useState, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { Preloader } from './components/Preloader';
 import { NarrativeSection } from './components/NarrativeSection';
 import { ScrollManifestoSection } from './components/ScrollManifestoSection';
 import { ProductionSystemsSection } from './components/ProductionSystemsSection';
@@ -43,6 +44,7 @@ const ProjectModal = lazy(() =>
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<CaseStudy | SecondaryProject | null>(null);
+  const [preloaderDone, setPreloaderDone] = useState(false);
 
   // Initialize Lenis + GSAP kinetic smooth scrolling
   useSmoothScroll();
@@ -58,7 +60,10 @@ export default function App() {
   };
 
   return (
-    <div className="bg-[#fbf9f5] font-sans text-[#191817] antialiased min-h-screen flex flex-col selection:bg-neutral-900 selection:text-white w-full overflow-x-clip relative">
+    <div className="bg-[#ffffff] font-sans text-[#111113] antialiased min-h-screen flex flex-col selection:bg-[#111113] selection:text-white w-full overflow-x-clip relative">
+      {/* Interactive Loading Screen */}
+      {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
+
       {/* Top Reading Scroll Progress Indicator */}
       <ScrollProgress />
 
@@ -68,7 +73,11 @@ export default function App() {
       {/* Fixed Hero Curtain Container */}
       <div id="hero" className="relative w-full h-[100dvh] min-h-screen">
         <div className="fixed top-0 left-0 w-full h-[100dvh] min-h-screen z-0">
-          <Hero onExploreClick={() => scrollToSection('intro')} />
+          <Hero
+            isReady={preloaderDone}
+            onExploreClick={() => scrollToSection('work')}
+            onContactClick={() => scrollToSection('contact')}
+          />
         </div>
       </div>
 

@@ -74,11 +74,11 @@ export const ScrollManifestoSection: React.FC = () => {
       />
 
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24 relative z-10 flex flex-col items-center justify-center">
-        {/* Letter-by-Letter GSAP Scroll Reveal */}
+        {/* Letter-by-Letter GSAP Scroll Reveal (Unified Antonio Display Font) */}
         <div
           ref={textWrapRef}
-          className="text-center font-normal uppercase tracking-normal leading-[1.06] text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[80px] max-w-6xl mx-auto"
-          style={{ fontFamily: '"Bebas Neue", "Antonio", "Oswald", sans-serif' }}
+          className="text-center font-normal uppercase tracking-wide leading-[1.06] text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[78px] max-w-6xl mx-auto"
+          style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
         >
           {words.map((word, wIdx) => (
             <span key={wIdx} className="inline-block whitespace-nowrap mx-[0.16em] my-[0.06em]">

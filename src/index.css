@@ -1,30 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --font-headline: "Playfair Display", serif;
-  --font-serif: "Newsreader", "Playfair Display", serif;
+  --font-headline: "Antonio", sans-serif;
+  --font-condensed: "Antonio", sans-serif;
   --font-sans: "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-  --font-condensed: "Bebas Neue", "Antonio", "Oswald", sans-serif;
 
-  --color-surface: #fbf9f5;
-  --color-surface-container: #f4f1ea;
-  --color-surface-container-low: #f8f6f1;
-  --color-surface-container-high: #eae6dc;
-  --color-surface-variant: #e5e2da;
-  --color-outline-variant: #dbd7cd;
-  --color-outline: #7a776f;
-  --color-on-surface: #191817;
-  --color-on-surface-variant: #5a5750;
-  --color-secondary: #404040;
-  --color-accent: #191817;
-  --color-accent-rose: #191817;
+  --color-obsidian: #09090b;
+  --color-obsidian-elevated: #121215;
+  --color-surface: #ffffff;
+  --color-surface-container: #f7f6f2;
+  --color-surface-container-low: #faf9f6;
+  --color-surface-container-high: #eeece6;
+  --color-surface-variant: #e6e4de;
+  --color-outline-variant: #d6d3cb;
+  --color-outline: #71717a;
+  --color-on-surface: #111113;
+  --color-on-surface-variant: #52525b;
+  --color-secondary: #3f3f46;
+  --color-accent: #111113;
 }
 
 @layer utilities {
   .font-editorial-italic {
-    font-family: "Newsreader", "Playfair Display", serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 300;
     font-style: italic;
+  }
+
+  .font-display {
+    font-family: "Antonio", sans-serif;
   }
 }
 

@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { SECONDARY_PROJECTS } from '../data/portfolioData';
 import { SecondaryProject } from '../types';
-import { ChevronLeft, ChevronRight, Server, Eye } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Server, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface MoreProjectsSectionProps {
@@ -19,19 +19,22 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
   };
 
   return (
-    <section className="w-full bg-white border-b border-[#e5e2da] py-16 sm:py-20 md:py-28 select-none" id="more-projects">
+    <section className="w-full bg-white border-b border-[#e6e4de] py-16 sm:py-24 md:py-28 select-none" id="more-projects">
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24">
         {/* Section Header: Opposite Left/Right Split Slide */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 md:mb-14 pb-6 border-b border-[#e5e2da] gap-4 sm:gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 md:mb-14 pb-6 border-b border-[#e6e4de] gap-4 sm:gap-6">
           <motion.div
             initial={{ opacity: 0, x: -44 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false, amount: 0.25 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-2.5 will-change-transform"
+            className="space-y-2 will-change-transform"
           >
+            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#71717a] block">
+              04 / Selected Works
+            </span>
             <h2
-              className="text-4xl sm:text-6xl md:text-7xl font-light uppercase tracking-wide text-[#191817] leading-none"
+              className="text-4xl sm:text-6xl md:text-7xl font-light uppercase tracking-wide text-[#111113] leading-none"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 300 }}
             >
               More Projects
@@ -79,22 +82,18 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
               viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               onClick={() => onSelectProject(project)}
-              className="w-[85vw] max-w-[340px] sm:w-[380px] sm:max-w-[420px] md:w-[450px] snap-start flex-shrink-0 bg-[#f8f6f1] border border-[#e5e2da] hover:border-[#191817] transition-all duration-300 rounded-2xl flex flex-col justify-between p-5 sm:p-7 shadow-xs hover:shadow-xl group text-left hover:-translate-y-1 cursor-pointer"
+              className="w-[85vw] max-w-[340px] sm:w-[380px] sm:max-w-[420px] md:w-[450px] snap-start flex-shrink-0 bg-[#f7f6f2] border border-[#e6e4de] hover:border-[#111113] transition-all duration-300 rounded-2xl flex flex-col justify-between p-4 sm:p-6 shadow-xs hover:shadow-xl group text-left hover:-translate-y-1 cursor-pointer"
             >
               <div className="space-y-4 sm:space-y-5">
-                {/* Visual Mockup Container */}
-                <div
-                  className="w-full h-48 sm:h-56 md:h-64 bg-[#141414] border border-[#2a2a2a] rounded-xl flex flex-col justify-between overflow-hidden relative group-hover:border-[#191817] transition-all duration-300 shadow-inner group/thumb"
-                >
-                  {/* Browser Top Bar (clean dots only) */}
-                  <div className="bg-[#1a1a1a] px-3 sm:px-3.5 py-2 sm:py-2.5 border-b border-[#2e2e2e] flex items-center gap-1.5 shrink-0 z-20 relative">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
-                  </div>
+                {/* Clean Borderless Contemporary Media Frame (No dated macOS dots chrome) */}
+                <div className="w-full h-52 sm:h-60 md:h-64 bg-[#09090b] border border-white/10 rounded-xl overflow-hidden relative group/thumb">
+                  {/* Top-Right Floating Inspect Icon Badge */}
+                  <span className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-white text-[#111113] flex items-center justify-center shadow-lg opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
 
                   {/* Visual Content: Video / Full Page WordPress Screenshot / App Mockup */}
-                  <div className="relative w-full flex-grow overflow-hidden bg-[#0d0d0d] flex items-center justify-center">
+                  <div className="relative w-full h-full overflow-hidden bg-[#09090b] flex items-center justify-center">
                     {/* Breaksy: Has Video Demo + Cover Image */}
                     {project.videoUrl ? (
                       <div className="relative w-full h-full group/vid">
@@ -146,11 +145,9 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
                           disablePictureInPicture
                           className="w-full h-full object-cover object-top"
                         />
-                        <div className="absolute inset-0 bg-black/20 group-hover/vid:bg-black/5 transition-colors flex items-center justify-center">
-                          <span className="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-white/95 text-neutral-900 rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider opacity-0 group-hover/vid:opacity-100 transition-opacity duration-200 shadow-xl flex items-center gap-1.5">
-                            <Eye className="w-3.5 h-3.5" />
-                            Click to View Video
-                          </span>
+                        <div className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#09090b]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-wider text-white">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          Video
                         </div>
                       </div>
                     ) : project.imageUrl ? (
@@ -206,11 +203,11 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
                   <span className="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-[#7a776f] block">
                     {project.stackHeading || 'Core Technologies:'}
                   </span>
-                  <div className="flex flex-wrap gap-1 sm:gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
                     {project.stack.map((tech, tIdx) => (
                       <span
                         key={tIdx}
-                        className="px-2 sm:px-2.5 py-0.5 sm:py-1 bg-[#eae6dc] text-[10px] sm:text-[11px] font-mono text-[#191817] rounded-sm font-medium"
+                        className="px-2.5 py-1 bg-white border border-[#e6e4de] text-[10px] sm:text-[11px] font-mono text-[#111113] rounded-full font-medium"
                       >
                         {tech}
                       </span>

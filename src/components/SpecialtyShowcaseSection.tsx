@@ -312,13 +312,9 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
           ))}
         </div>
 
-        {/* Bottom Architectural Bracketed Showcase */}
-        <div className="mt-10 sm:mt-16 pt-8 border-t border-[#e5e2da] max-w-4xl mx-auto">
-          <div className="flex items-center justify-between gap-2 sm:gap-8">
-            <span className="hidden sm:inline-block text-5xl sm:text-7xl font-light text-[#cbc6b8] select-none leading-none">
-              [
-            </span>
-
+        {/* Bottom Architectural Framed Showcase */}
+        <div className="mt-10 sm:mt-16 pt-8 border-t border-[#e6e4de] max-w-4xl mx-auto">
+          <div className="rounded-2xl bg-[#f7f6f2] border border-[#e6e4de] p-5 sm:p-7 shadow-xs">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeItem.id}
@@ -326,9 +322,9 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.25 }}
-                className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 flex-grow justify-center text-center sm:text-left"
+                className="flex flex-col sm:flex-row items-center gap-5 sm:gap-7 flex-grow justify-between text-center sm:text-left"
               >
-                <div className="w-28 h-20 sm:w-36 sm:h-24 rounded-xl overflow-hidden border border-[#dbd7cd] bg-[#f4f1ea] shrink-0 shadow-md">
+                <div className="w-32 h-22 sm:w-40 sm:h-26 rounded-xl overflow-hidden border border-[#d6d3cb] bg-[#09090b] shrink-0 shadow-md">
                   <img
                     src={activeItem.bracketImage}
                     alt={activeItem.label}
@@ -337,18 +333,18 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
                     className="w-full h-full object-cover object-center"
                   />
                 </div>
-                <div className="space-y-1.5">
-                  <span className="block text-[10px] sm:text-xs font-mono uppercase tracking-[0.18em] text-[#7a776f]">
+                <div className="space-y-1.5 flex-grow">
+                  <span className="block text-[10px] sm:text-xs font-mono uppercase tracking-[0.18em] text-[#71717a]">
                     {activeItem.stack}
                   </span>
-                  <p className="text-xs sm:text-sm md:text-base text-[#191817] font-medium max-w-md leading-relaxed">
+                  <p className="text-xs sm:text-sm md:text-base text-[#111113] font-medium max-w-lg leading-relaxed">
                     {activeItem.summary}
                   </p>
                   {onInquire && (
                     <button
                       type="button"
                       onClick={onInquire}
-                      className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider font-bold text-[#191817] border-b border-[#191817] pb-0.5 hover:opacity-70 transition-opacity cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider font-semibold text-[#111113] border-b border-[#111113] pb-0.5 hover:opacity-70 transition-opacity cursor-pointer"
                     >
                       <span>Start With This</span>
                       <ArrowUpRight className="w-3 h-3" />
@@ -357,10 +353,6 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
                 </div>
               </motion.div>
             </AnimatePresence>
-
-            <span className="hidden sm:inline-block text-5xl sm:text-7xl font-light text-[#cbc6b8] select-none leading-none">
-              ]
-            </span>
           </div>
         </div>
 

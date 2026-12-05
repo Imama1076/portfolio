@@ -209,11 +209,11 @@ export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="overflow-hidden w-full border-t border-[#e5e2da] pt-3 will-change-transform"
+          className="overflow-hidden w-full border-t border-[#e6e4de] pt-3 will-change-transform"
         >
           <h3
-            className="text-[13.5vw] sm:text-[12.5vw] md:text-[11.8vw] font-normal uppercase text-[#191817] leading-[0.86] tracking-tight text-center w-full whitespace-nowrap select-none"
-            style={{ fontFamily: '"Bebas Neue", "Antonio", "Oswald", sans-serif' }}
+            className="text-[12.5vw] sm:text-[11.8vw] md:text-[11.2vw] font-normal uppercase text-[#111113] leading-[0.88] tracking-tight text-center w-full whitespace-nowrap select-none"
+            style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
           >
             TRUSTED BY BRANDS
           </h3>

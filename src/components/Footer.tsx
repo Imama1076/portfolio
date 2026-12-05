@@ -100,11 +100,14 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Footer Navigation Bar */}
-        <div className="pt-8 sm:pt-10 pb-6 border-t border-[#1c1c1c] flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-mono uppercase tracking-wider">
-          {/* Brand Wordmark Left */}
-          <div className="flex items-center tracking-wider text-base md:text-lg font-bold uppercase">
-            <span className="text-white font-extrabold tracking-widest">AMAMA</span>
-            <span className="text-neutral-400 font-light ml-2 tracking-widest">FAYYAZ</span>
+        <div className="pt-8 sm:pt-10 pb-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-mono uppercase tracking-wider">
+          {/* Brand Wordmark Left (Unified Antonio Font) */}
+          <div
+            className="flex items-center tracking-wide text-xl md:text-2xl font-normal uppercase"
+            style={{ fontFamily: '"Antonio", sans-serif' }}
+          >
+            <span className="text-white">AMAMA</span>
+            <span className="text-neutral-400 ml-1.5">FAYYAZ</span>
           </div>
 
           {/* Center Navigation Links: HOME, PROJECTS, ABOUT, CONTACT (404 Removed as requested) */}
