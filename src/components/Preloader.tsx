@@ -53,13 +53,6 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
     return () => cancelAnimationFrame(rafId);
   }, [onComplete]);
 
-  const handleSkip = () => {
-    if (phase === 'exiting') return;
-    setProgress(100);
-    setPhase('exiting');
-    window.setTimeout(onComplete, 420);
-  };
-
   return (
     <AnimatePresence>
       {phase !== 'exiting' && (
@@ -75,21 +68,14 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
             aria-hidden="true"
           />
 
-          {/* Top Bar */}
-          <div className="relative z-10 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-400">
+          {/* Top Bar: Clean Brand Wordmark Only */}
+          <div className="relative z-10 flex items-center justify-start">
             <span
-              className="text-sm sm:text-base tracking-wide text-white font-normal"
+              className="text-base sm:text-lg tracking-wide text-white font-normal uppercase"
               style={{ fontFamily: '"Antonio", sans-serif' }}
             >
               AMAMA <span className="text-neutral-400">FAYYAZ</span>
             </span>
-            <button
-              type="button"
-              onClick={handleSkip}
-              className="px-3.5 py-1 rounded-full border border-white/15 hover:border-white/45 text-neutral-300 hover:text-white transition-colors cursor-pointer"
-            >
-              Skip &rarr;
-            </button>
           </div>
 
           {/* Center Solid Vector AF Logo Drawing Step-by-Step -> Scale Up */}
@@ -111,12 +97,12 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                 aria-label="Amama Fayyaz Logo"
               >
                 <defs>
-                  {/* Masks matching progressive stroke creation like Google loader */}
+                  {/* Masks matching progressive stroke creation cleanly */}
                   <mask id="af-a-outline-mask">
                     <motion.path
-                      d="M16 138 L78 20 L102 20 L166 138 L74 138"
+                      d="M12 138 L78 20 L102 20 L168 138 L70 138"
                       stroke="#ffffff"
-                      strokeWidth="26"
+                      strokeWidth="30"
                       strokeLinecap="square"
                       strokeLinejoin="miter"
                       initial={{ pathLength: 0 }}
@@ -127,9 +113,9 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
 
                   <mask id="af-inner-leg-mask">
                     <motion.path
-                      d="M52 138 L86 72"
+                      d="M52 138 L92 64"
                       stroke="#ffffff"
-                      strokeWidth="28"
+                      strokeWidth="30"
                       strokeLinecap="square"
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}
@@ -139,9 +125,9 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
 
                   <mask id="af-f-top-mask">
                     <motion.path
-                      d="M108 20 L206 20"
+                      d="M106 24 L208 24"
                       stroke="#ffffff"
-                      strokeWidth="26"
+                      strokeWidth="28"
                       strokeLinecap="square"
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}
@@ -151,9 +137,9 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
 
                   <mask id="af-f-mid-mask">
                     <motion.path
-                      d="M122 46 L192 46"
+                      d="M120 50 L194 50"
                       stroke="#ffffff"
-                      strokeWidth="26"
+                      strokeWidth="28"
                       strokeLinecap="square"
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}
@@ -197,11 +183,11 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
               </svg>
             </motion.div>
 
-            {/* Clean Progress Hairline below Logo */}
+            {/* Clean Progress Hairline + Theme-Font Percentage */}
             <motion.div
               animate={phase === 'scaling' ? { opacity: 0 } : { opacity: 1 }}
               transition={{ duration: 0.25 }}
-              className="w-40 sm:w-48 mt-7 space-y-2 text-center"
+              className="w-40 sm:w-48 mt-7 space-y-2.5 text-center"
             >
               <div className="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
                 <div
@@ -209,16 +195,17 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <span className="block text-[10px] font-mono uppercase tracking-[0.24em] text-neutral-400">
+              <span
+                className="block text-2xl sm:text-3xl font-light text-white tracking-wide leading-none tabular-nums"
+                style={{ fontFamily: '"Antonio", sans-serif' }}
+              >
                 {progress}%
               </span>
             </motion.div>
           </div>
 
-          {/* Bottom Clean Studio Descriptor */}
-          <div className="relative z-10 flex items-center justify-center text-[10px] font-mono uppercase tracking-[0.22em] text-neutral-500">
-            WordPress &bull; AI-Powered Web &bull; eCommerce
-          </div>
+          {/* Bottom Spacer for Centered Alignment */}
+          <div className="h-4" aria-hidden="true" />
         </motion.div>
       )}
     </AnimatePresence>
