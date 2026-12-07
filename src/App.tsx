@@ -3,44 +3,52 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, Suspense, lazy } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Preloader } from './components/Preloader';
 import { NarrativeSection } from './components/NarrativeSection';
 import { ScrollManifestoSection } from './components/ScrollManifestoSection';
 import { ProductionSystemsSection } from './components/ProductionSystemsSection';
+import { MoreProjectsSection } from './components/MoreProjectsSection';
+import { ServicesSection } from './components/ServicesSection';
+import { TechStackSection } from './components/TechStackSection';
+import { SignatureCraftSection } from './components/SignatureCraftSection';
+import { ToolkitSection } from './components/ToolkitSection';
+import { SpecialtyShowcaseSection } from './components/SpecialtyShowcaseSection';
+import { Footer } from './components/Footer';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ScrollToTop } from './components/ScrollToTop';
 import { useSmoothScroll, getLenis } from './hooks/useSmoothScroll';
 import { CASE_STUDIES } from './data/portfolioData';
 import { CaseStudy, SecondaryProject } from './types';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Lazy-loaded lower sections for fast initial load & smooth performance
-const MoreProjectsSection = lazy(() =>
-  import('./components/MoreProjectsSection').then((m) => ({ default: m.MoreProjectsSection }))
-);
-const ServicesSection = lazy(() =>
-  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
-);
-const TechStackSection = lazy(() =>
-  import('./components/TechStackSection').then((m) => ({ default: m.TechStackSection }))
-);
-const SignatureCraftSection = lazy(() =>
-  import('./components/SignatureCraftSection').then((m) => ({ default: m.SignatureCraftSection }))
-);
-const ToolkitSection = lazy(() =>
-  import('./components/ToolkitSection').then((m) => ({ default: m.ToolkitSection }))
-);
-const SpecialtyShowcaseSection = lazy(() =>
-  import('./components/SpecialtyShowcaseSection').then((m) => ({ default: m.SpecialtyShowcaseSection }))
-);
-const Footer = lazy(() =>
-  import('./components/Footer').then((m) => ({ default: m.Footer }))
-);
+// Only modal dialog is lazy-loaded on interaction so page sections never vanish behind Suspense fallbacks
 const ProjectModal = lazy(() =>
   import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal }))
 );
+
+class SectionBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return null;
+    }
+    return this.props.children;
+  }
+}
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<CaseStudy | SecondaryProject | null>(null);
@@ -48,6 +56,13 @@ export default function App() {
 
   // Initialize Lenis + GSAP kinetic smooth scrolling
   useSmoothScroll();
+
+  useEffect(() => {
+    if (preloaderDone) {
+      const id = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+      return () => window.clearTimeout(id);
+    }
+  }, [preloaderDone]);
 
   const scrollToSection = (id: string) => {
     const lenis = getLenis();
@@ -81,43 +96,59 @@ export default function App() {
         </div>
       </div>
 
-      {/* Main Content Sections: Strict Alternating Flow per User Order */}
+      {/* Main Content Sections: Direct Synchronous Rendering (Zero Suspense Gaps) */}
       <main className="relative z-10 w-full bg-white flex-grow shadow-[0_-25px_60px_rgba(0,0,0,0.5)]">
-        {/* 01 [WHITE] About Me + Giant AF Logo & Expandable Core Stack Card */}
-        <NarrativeSection />
+        <SectionBoundary>
+          {/* 01 [WHITE] About Me + Unobstructed 3D AF Particle Logo */}
+          <NarrativeSection />
+        </SectionBoundary>
 
-        {/* 02 [BLACK] Letter-by-Letter Custom Websites Statement */}
-        <ScrollManifestoSection />
+        <SectionBoundary>
+          {/* 02 [WHITE -> BLACK CUTOUT] Letter-by-Letter Custom Websites Statement */}
+          <ScrollManifestoSection />
+        </SectionBoundary>
 
-        {/* 03 [WHITE TRUST BAR -> BLACK] Featured Projects Staircase */}
-        <ProductionSystemsSection onSelectCaseStudy={setSelectedProject} />
+        <SectionBoundary>
+          {/* 03 [WHITE TRUST BAR -> BLACK] Featured Projects Staircase */}
+          <ProductionSystemsSection onSelectCaseStudy={setSelectedProject} />
+        </SectionBoundary>
 
-        <Suspense fallback={<div className="w-full py-24 bg-white" />}>
+        <SectionBoundary>
           {/* 04 [WHITE] More Projects Carousel */}
           <MoreProjectsSection onSelectProject={setSelectedProject} />
+        </SectionBoundary>
 
+        <SectionBoundary>
           {/* 05 [BLACK -> WHITE] Services Cutout Bento & Benefits */}
           <ServicesSection onInquire={() => scrollToSection('contact')} />
+        </SectionBoundary>
 
+        <SectionBoundary>
           {/* 06 [BLACK] Tech Stack & Skills Marquee */}
           <TechStackSection />
+        </SectionBoundary>
 
-          {/* 07 [IVORY] Giant AF Logo, Metrics & Trusted By Brands (Right after Tech Stack) */}
+        <SectionBoundary>
+          {/* 07 [IVORY] 3D Particle AF Logo, Metrics & Trusted By Brands */}
           <SignatureCraftSection onExploreWork={() => scrollToSection('work')} />
+        </SectionBoundary>
 
+        <SectionBoundary>
           {/* 08 [BLACK] Engineering Standards & Tilted Ribbons */}
           <ToolkitSection />
+        </SectionBoundary>
 
+        <SectionBoundary>
           {/* 09 [WHITE] Core Specialties & 01-04 Delivery Workflow */}
           <SpecialtyShowcaseSection onInquire={() => scrollToSection('contact')} />
-        </Suspense>
+        </SectionBoundary>
       </main>
 
       {/* 10 [BLACK] Editorial Footer with Direct Contact */}
       <div className="relative z-10">
-        <Suspense fallback={<div className="w-full py-16 bg-black" />}>
+        <SectionBoundary>
           <Footer />
-        </Suspense>
+        </SectionBoundary>
       </div>
 
       {/* Floating Smooth Scroll-to-Top Button */}
