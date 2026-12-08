@@ -158,15 +158,6 @@ export const ScrollManifestoSection: React.FC = () => {
                 Clean Code &bull; Sub-Second Speed
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-[#f7f6f2] border border-[#e6e4de] text-[10px] font-mono uppercase tracking-wider text-[#111113] shrink-0">
-              100%
-            </span>
-          </div>
-
-          <div className="hidden lg:flex lg:col-span-8 px-8 pb-4 items-end justify-end">
-            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-500">
-              WordPress &bull; Elementor &bull; WooCommerce &bull; AI Systems
-            </span>
           </div>
         </div>
       </div>

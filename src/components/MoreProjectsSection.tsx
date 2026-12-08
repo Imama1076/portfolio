@@ -30,9 +30,6 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-2 will-change-transform"
           >
-            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#71717a] block">
-              04 / Selected Works
-            </span>
             <h2
               className="text-4xl sm:text-6xl md:text-7xl font-light uppercase tracking-wide text-[#111113] leading-none"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 300 }}
@@ -145,10 +142,6 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
                           disablePictureInPicture
                           className="w-full h-full object-cover object-top"
                         />
-                        <div className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#09090b]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-wider text-white">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          Video
-                        </div>
                       </div>
                     ) : project.imageUrl ? (
                       /* WordPress full page mockup: Smooth hover scroll effect */
