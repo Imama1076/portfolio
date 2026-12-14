@@ -121,10 +121,10 @@ export const NarrativeSection: React.FC = () => {
           >
             <div className="space-y-2">
               <h2
-                className="text-4xl sm:text-6xl md:text-7xl font-normal text-[#111113] tracking-wide leading-[1.06] uppercase min-h-[2.2em] sm:min-h-[1.15em]"
+                className="text-4xl sm:text-6xl md:text-7xl font-normal text-[#111113] tracking-wide leading-[1.06] min-h-[2.2em] sm:min-h-[1.15em]"
                 style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
               >
-                Hello, I&apos;m{' '}
+                <span className="uppercase">HI, I&apos;M </span>
                 <span className="font-editorial-italic text-[#52525b] tracking-tight inline-block">
                   {typedText}
                   <span

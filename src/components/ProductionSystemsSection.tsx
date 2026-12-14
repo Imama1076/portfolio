@@ -134,14 +134,8 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
       className="w-full bg-[#0a0a0a] text-white border-b border-neutral-800 relative select-none overflow-hidden"
       id="work"
     >
-      {/* Full-Width Minimal White Trust Marquee Loop (Shows 2-3 items at a time on mobile, smooth continuous loop) */}
-      <div
-        className="w-full bg-white text-[#111113] border-y border-[#e6e4de] py-5 sm:py-6 overflow-hidden relative"
-        style={{
-          maskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
-          WebkitMaskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
-        }}
-      >
+      {/* Full-Width Solid White Trust Marquee Loop in Main Antonio Font */}
+      <div className="w-full bg-white text-[#111113] border-y border-[#e6e4de] py-5 sm:py-6 overflow-hidden relative">
         <div ref={stripRef} className="animate-marquee-slow flex items-center whitespace-nowrap">
           {[...TRUST_STRIP_ITEMS, ...TRUST_STRIP_ITEMS, ...TRUST_STRIP_ITEMS, ...TRUST_STRIP_ITEMS].map(
             (item, idx) => {
@@ -149,7 +143,8 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
               return (
                 <div
                   key={`${item.label}-${idx}`}
-                  className="flex items-center gap-2.5 sm:gap-3 px-6 sm:px-10 lg:px-12 border-r border-[#e6e4de] text-sm sm:text-base font-sans font-semibold text-[#111113] tracking-normal shrink-0"
+                  className="flex items-center gap-2.5 sm:gap-3 px-6 sm:px-10 lg:px-12 border-r border-[#e6e4de] text-base sm:text-lg uppercase tracking-wide text-[#111113] shrink-0"
+                  style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
                 >
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#111113] shrink-0 stroke-[1.8]" />
                   <span>{item.label}</span>
