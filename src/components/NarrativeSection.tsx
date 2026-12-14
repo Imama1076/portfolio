@@ -66,7 +66,7 @@ export const NarrativeSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="w-full min-h-[88vh] lg:min-h-[92vh] bg-white border-b border-[#e6e4de] py-24 sm:py-32 md:py-40 flex items-center overflow-hidden relative bg-fixed"
+      className="w-full min-h-[88vh] lg:min-h-[92vh] bg-white border-b border-[#e6e4de] py-20 sm:py-28 md:py-36 flex items-center overflow-hidden relative"
       style={{
         backgroundImage: 'radial-gradient(rgba(17, 17, 19, 0.05) 1px, transparent 1px)',
         backgroundSize: '28px 28px',

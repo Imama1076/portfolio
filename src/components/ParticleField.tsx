@@ -126,7 +126,7 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({
         }
       }
 
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && isVisible) {
         animationFrameId = requestAnimationFrame(drawFrame);
       }
     };
@@ -142,6 +142,24 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({
       mouse.y = -9999;
     };
 
+    let isVisible = true;
+    const observer =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0];
+              const wasVisible = isVisible;
+              isVisible = Boolean(entry?.isIntersecting);
+              if (isVisible && !wasVisible && !prefersReducedMotion) {
+                animationFrameId = requestAnimationFrame(drawFrame);
+              }
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+
+    if (observer) observer.observe(canvas);
+
     resize();
     drawFrame();
 
@@ -153,6 +171,7 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      observer?.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('scroll', handleScroll);
       parentEl?.removeEventListener('mousemove', handleMouseMove);

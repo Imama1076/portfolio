@@ -12,10 +12,16 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
   useEffect(() => {
     let rafId = 0;
     const start = performance.now();
-    const drawMs = 1150;
-    const scaleMs = 520;
+    const drawMs = 680;
+    const scaleMs = 360;
     const totalMs = drawMs + scaleMs;
     let fontsReady = false;
+
+    // Warm up key above-the-fold images behind the scenes while preloader animates
+    ['./assets/af-logo.png', './assets/spendaura.webp', './assets/gradora.webp'].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {

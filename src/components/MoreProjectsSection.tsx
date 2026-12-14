@@ -105,7 +105,7 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
 
                             const triggerPlay = () => {
                               if (videoEl.paused) {
-                                videoEl.play().catch(() => {});
+                                videoEl.play().catch(() => { });
                               }
                             };
 
@@ -134,7 +134,7 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
                           }}
                           src={project.videoUrl}
                           poster={project.imageUrl}
-                          preload="metadata"
+                          preload="none"
                           autoPlay
                           loop
                           muted
@@ -151,11 +151,10 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
                           alt={project.imageAlt || project.title}
                           loading="lazy"
                           decoding="async"
-                          className={`w-full ${
-                            project.mockupType === 'wordpress'
+                          className={`w-full ${project.mockupType === 'wordpress'
                               ? 'object-cover object-top transition-transform duration-[4500ms] ease-in-out group-hover/thumb:-translate-y-[62%]'
                               : 'object-cover object-top transition-transform duration-500 group-hover/thumb:scale-105'
-                          }`}
+                            }`}
                         />
                       </div>
                     ) : project.mockupType === 'omnisync' ? (
@@ -175,7 +174,7 @@ export const MoreProjectsSection: React.FC<MoreProjectsSectionProps> = ({ onSele
                   </div>
                 </div>
 
-                 {/* Metadata & Description */}
+                {/* Metadata & Description */}
                 <div>
                   <h3
                     className="text-2xl sm:text-3xl md:text-4xl font-normal uppercase text-[#191817] tracking-wide group-hover:text-neutral-700 transition-colors leading-none"

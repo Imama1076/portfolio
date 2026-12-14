@@ -59,12 +59,11 @@ export const ScrollManifestoSection: React.FC = () => {
     >
       {/* Signature Middle Cutout Bento Shape matching Hero & Services */}
       <div
-        className="relative rounded-[24px] sm:rounded-[28px] bg-[#09090b] bg-fixed text-white overflow-hidden flex flex-col justify-between min-h-[420px] sm:min-h-[480px] md:min-h-[540px]"
+        className="relative rounded-[24px] sm:rounded-[28px] bg-[#09090b] text-white overflow-hidden flex flex-col justify-between min-h-[420px] sm:min-h-[480px] md:min-h-[540px]"
         style={{
           backgroundColor: '#09090b',
           backgroundImage:
             'radial-gradient(ellipse 68% 58% at 50% 45%, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.015) 42%, rgba(9,9,11,1) 78%)',
-          backgroundAttachment: 'fixed',
         }}
       >
         {/* Subtle particle field behind scroll statement */}

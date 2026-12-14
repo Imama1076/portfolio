@@ -145,9 +145,8 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
             return (
               <div
                 key={item.label}
-                className={`flex items-center justify-center gap-2.5 px-3 sm:px-5 py-1 text-xs sm:text-sm font-sans font-medium text-[#191817] tracking-wide ${
-                  idx === TRUST_STRIP_ITEMS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
-                }`}
+                className={`flex items-center justify-center gap-2.5 px-3 sm:px-5 py-1 text-xs sm:text-sm font-sans font-medium text-[#191817] tracking-wide ${idx === TRUST_STRIP_ITEMS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                  }`}
               >
                 <Icon className="w-4 h-4 sm:w-[17px] sm:h-[17px] text-[#191817] shrink-0 stroke-[1.75]" />
                 <span className="leading-tight text-left">{item.label}</span>
@@ -198,9 +197,8 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
             return (
               <div
                 key={study.id}
-                className={`staircase-project-card flex flex-col will-change-transform ${
-                  idx === 1 ? 'lg:mt-20' : idx === 2 ? 'lg:mt-40 md:col-span-2 lg:col-span-1' : 'lg:mt-0'
-                }`}
+                className={`staircase-project-card flex flex-col will-change-transform ${idx === 1 ? 'lg:mt-20' : idx === 2 ? 'lg:mt-40 md:col-span-2 lg:col-span-1' : 'lg:mt-0'
+                  }`}
               >
                 <article
                   onClick={() => onSelectCaseStudy(study)}
@@ -218,7 +216,7 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
                           videoEl.setAttribute('playsinline', '');
                           videoEl.setAttribute('webkit-playsinline', '');
                           const triggerPlay = () => {
-                            if (videoEl.paused) videoEl.play().catch(() => {});
+                            if (videoEl.paused) videoEl.play().catch(() => { });
                           };
                           triggerPlay();
                           videoEl.onloadeddata = triggerPlay;
@@ -226,7 +224,7 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
                         }}
                         src={study.videoUrl}
                         poster={study.imageUrl}
-                        preload="metadata"
+                        preload="none"
                         autoPlay
                         loop
                         muted

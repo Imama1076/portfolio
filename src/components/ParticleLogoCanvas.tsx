@@ -92,7 +92,7 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
       const logoRenderH = logoRenderW / aspect;
 
       const generated: LogoParticle[] = [];
-      const step = targetWidth < 420 ? 3 : 2;
+      const step = targetWidth < 420 ? 4 : 3;
       const isLightGlow = schemeRef.current === 'light-glow';
 
       for (let y = 0; y < drawH; y += step) {
@@ -173,9 +173,27 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
 
     let smoothedAssembly = 0;
     let smoothedScale = 1;
+    let isVisible = true;
+
+    const visibilityObserver =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0];
+              const wasVisible = isVisible;
+              isVisible = Boolean(entry?.isIntersecting);
+              if (isVisible && !wasVisible && !isDisposed) {
+                rafId = requestAnimationFrame(render);
+              }
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+
+    if (visibilityObserver) visibilityObserver.observe(canvas);
 
     const render = (timeMs: number) => {
-      if (isDisposed) return;
+      if (isDisposed || !isVisible) return;
 
       const t = timeMs * 0.001;
       ctx.clearRect(0, 0, width, height);
@@ -310,6 +328,7 @@ export const ParticleLogoCanvas: React.FC<ParticleLogoCanvasProps> = ({
       isDisposed = true;
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      visibilityObserver?.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerleave', handlePointerLeave);
     };

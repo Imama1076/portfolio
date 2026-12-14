@@ -23,7 +23,13 @@
 </head>
 
 <body class="bg-[#ffffff] text-[#111113] antialiased min-h-screen">
-  <div id="root"></div>
+  <div id="root">
+    <!-- Instant 0ms splash before JS bundle hydrates -->
+    <div
+      style="position:fixed;inset:0;z-index:200;background:#09090b;display:flex;align-items:center;justify-content:center;color:#fff;font-family:sans-serif;letter-spacing:0.2em;font-size:12px;text-transform:uppercase;">
+      AMAMA FAYYAZ
+    </div>
+  </div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
