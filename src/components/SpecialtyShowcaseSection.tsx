@@ -58,7 +58,7 @@ const SPECIALTIES: SpecialtyItem[] = [
     summary: 'Thorough testing before launch, clean HTML/CSS/JS, and AI-powered web solutions built cleanly.',
     stack: 'Web Solutions • HTML, CSS, JS & AI',
     cardIndex: 2,
-    bracketImage: './assets/specialties/cms.jpg',
+    bracketImage: './assets/specialties/reliability.jpg',
   },
 ];
 
@@ -167,7 +167,6 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
               </div>
               <div className="pt-2.5 px-1">
                 <p className="text-xs font-bold text-[#191817]">{FLANK_CARDS[0].title}</p>
-                <p className="text-[10px] font-mono text-[#7a776f]">{FLANK_CARDS[0].subtitle}</p>
               </div>
             </motion.div>
 
@@ -188,7 +187,6 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
               </div>
               <div className="pt-2.5 px-1">
                 <p className="text-xs font-bold text-[#191817]">{FLANK_CARDS[1].title}</p>
-                <p className="text-[10px] font-mono text-[#7a776f]">{FLANK_CARDS[1].subtitle}</p>
               </div>
             </motion.div>
           </div>
@@ -251,7 +249,6 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
               </div>
               <div className="pt-2.5 px-1">
                 <p className="text-xs font-bold text-[#191817]">{FLANK_CARDS[2].title}</p>
-                <p className="text-[10px] font-mono text-[#7a776f]">{FLANK_CARDS[2].subtitle}</p>
               </div>
             </motion.div>
 
@@ -272,7 +269,6 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
               </div>
               <div className="pt-2.5 px-1">
                 <p className="text-xs font-bold text-[#191817]">{FLANK_CARDS[3].title}</p>
-                <p className="text-[10px] font-mono text-[#7a776f]">{FLANK_CARDS[3].subtitle}</p>
               </div>
             </motion.div>
           </div>
@@ -298,7 +294,6 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
               </div>
               <div className="pt-2 px-1">
                 <p className="text-[11px] sm:text-xs font-bold text-[#191817] leading-tight">{card.title}</p>
-                <p className="text-[9px] sm:text-[10px] font-mono text-[#7a776f] mt-0.5 line-clamp-1">{card.subtitle}</p>
               </div>
             </div>
           ))}
@@ -326,9 +321,6 @@ export const SpecialtyShowcaseSection: React.FC<SpecialtyShowcaseSectionProps> =
                   />
                 </div>
                 <div className="space-y-1.5 flex-grow">
-                  <span className="block text-[10px] sm:text-xs font-mono uppercase tracking-[0.18em] text-[#71717a]">
-                    {activeItem.stack}
-                  </span>
                   <p className="text-xs sm:text-sm md:text-base text-[#111113] font-medium max-w-lg leading-relaxed">
                     {activeItem.summary}
                   </p>

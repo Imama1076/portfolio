@@ -17,7 +17,7 @@ const FOCUS_PILLS = [
       'Modular WordPress & Elementor websites engineered for effortless editing, mobile polish, and fast loading.',
     cornerTitle: 'WEBSITES FOR EVERY STAGE',
     cornerDesc: 'Business websites, portfolios, and agency hubs built cleanly without plugin bloat.',
-    cornerImage: './assets/editorial/modular-ui-3d.jpg',
+    cornerImage: './assets/specialties/wordpress-icon.jpg',
   },
   {
     id: 'woocommerce',
@@ -28,7 +28,7 @@ const FOCUS_PILLS = [
       'Streamlined WooCommerce catalogs, mobile-ready carts, and smooth checkout funnels built from real store experience.',
     cornerTitle: 'STOREFRONT READY',
     cornerDesc: 'Tested product pages, cart flows, and clean merchant dashboards.',
-    cornerImage: './assets/editorial/ecommerce-studio.jpg',
+    cornerImage: './assets/specialties/woo.jpg',
   },
   {
     id: 'seo-speed',
@@ -39,7 +39,7 @@ const FOCUS_PILLS = [
       'Core Web Vitals optimization, clean semantic markup, image compression, and SEO-friendly page hierarchy.',
     cornerTitle: 'PERFORMANCE FIRST',
     cornerDesc: 'Lean assets, structured headings, and fast mobile page speeds.',
-    cornerImage: './assets/editorial/seo-speed-3d.jpg',
+    cornerImage: './assets/specialties/seo.jpg',
   },
   {
     id: 'reliability',
@@ -50,7 +50,7 @@ const FOCUS_PILLS = [
       'Cross-device tested interfaces in HTML, CSS & JS backed by AI-powered workflows, PHP & MySQL when custom logic is needed.',
     cornerTitle: '100% RELIABLE UX',
     cornerDesc: 'Thoroughly tested across screens with security basics and clean structure.',
-    cornerImage: './assets/editorial/web-devices.jpg',
+    cornerImage: './assets/specialties/reliability.jpg',
   },
 ];
 
