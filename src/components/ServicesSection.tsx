@@ -162,7 +162,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
           </div>
 
           {/* MIDDLE BAND: Line 1 enters from Left while Subtext & Pills enter from Right */}
-          <div className="relative z-10 px-5 sm:px-8 md:px-10 pt-16 sm:pt-24 lg:pt-36 pb-6 sm:pb-8 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-end">
+          <div className="relative z-10 px-5 sm:px-8 md:px-10 pt-14 sm:pt-24 lg:pt-36 pb-8 sm:pb-10 lg:pb-8 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-9 lg:gap-6 items-end">
             <motion.div
               initial={{ opacity: 0, x: -42 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -190,7 +190,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 0.65, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 order-1 lg:order-2 space-y-3 lg:pl-4 will-change-transform"
+              className="lg:col-span-6 order-1 lg:order-2 space-y-4 lg:pl-4 will-change-transform"
             >
               <p className="text-xs sm:text-sm text-neutral-200 max-w-md leading-relaxed font-sans drop-shadow">
                 {activePill.subtext}
@@ -268,7 +268,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-8 px-5 sm:px-8 md:px-10 pt-0 pb-6 sm:pb-10 lg:pt-4 lg:pb-16 lg:pl-6 flex items-end justify-start text-left order-1 lg:order-2 will-change-transform"
+              className="lg:col-span-8 px-5 sm:px-8 md:px-10 pt-1 pb-8 sm:pb-10 lg:pt-4 lg:pb-16 lg:pl-6 flex items-end justify-start text-left order-1 lg:order-2 will-change-transform"
             >
               <AnimatePresence mode="wait">
                 <motion.h2
