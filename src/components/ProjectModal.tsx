@@ -65,8 +65,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         {/* Pure Black Cutout Modal Shell */}
         <div className="bg-black text-white w-full h-full rounded-[20px] sm:rounded-[24px] flex flex-col overflow-hidden relative">
           {/* Top White Cutout Notches: Project Title/Badges Left + Close Button Right */}
-          <div className="relative z-20 flex items-start justify-between shrink-0">
-            <div className="relative bg-white text-[#111113] rounded-br-[22px] sm:rounded-br-[24px] pr-5 sm:pr-7 pb-3 pt-1.5 pl-3 sm:pl-5 space-y-1.5 text-left max-w-[80%]">
+          <div className="relative z-20 flex items-start justify-between gap-4 shrink-0">
+            <div className="relative bg-white text-[#111113] rounded-br-[18px] sm:rounded-br-[24px] pr-4 sm:pr-7 pb-3 pt-1.5 pl-3 sm:pl-5 space-y-1.5 text-left max-w-[72%] sm:max-w-[80%]">
               <h2
                 id="modal-headline"
                 className="text-2xl sm:text-3xl md:text-4xl font-normal uppercase tracking-wide text-[#111113] leading-none"
@@ -126,7 +126,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           <div className="p-4 sm:p-6 overflow-y-auto flex flex-col items-center flex-grow scrollbar-thin space-y-6 bg-black">
             {/* Direct Video Player (No tab buttons needed) */}
             {hasVideo ? (
-              <div className="w-full bg-black rounded-xl overflow-hidden shadow-2xl flex items-center justify-center border border-neutral-800">
+              <div className="w-full shrink-0 bg-black rounded-xl overflow-hidden shadow-2xl flex items-center justify-center border border-white/15">
                 <video
                   ref={(videoEl) => {
                     if (!videoEl) return;

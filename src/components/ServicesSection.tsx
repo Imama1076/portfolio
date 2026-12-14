@@ -124,13 +124,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                 WordPress &bull; Elementor &bull; WooCommerce
               </span>
               <div
-                className="pointer-events-none absolute top-0 left-full w-6 h-6"
+                className="pointer-events-none absolute -top-[0.5px] left-full w-6 h-6"
                 style={{
                   background: 'radial-gradient(circle at 100% 100%, transparent 24px, #ffffff 24.5px)',
                 }}
               />
               <div
-                className="pointer-events-none absolute top-full left-0 w-6 h-6"
+                className="pointer-events-none absolute top-full -left-[0.5px] w-6 h-6"
                 style={{
                   background: 'radial-gradient(circle at 100% 100%, transparent 24px, #ffffff 24.5px)',
                 }}
@@ -147,13 +147,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) =
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
               <div
-                className="pointer-events-none absolute top-0 right-full w-6 h-6"
+                className="pointer-events-none absolute -top-[0.5px] right-full w-6 h-6"
                 style={{
                   background: 'radial-gradient(circle at 0% 100%, transparent 24px, #ffffff 24.5px)',
                 }}
               />
               <div
-                className="pointer-events-none absolute top-full right-0 w-6 h-6"
+                className="pointer-events-none absolute top-full -right-[0.5px] w-6 h-6"
                 style={{
                   background: 'radial-gradient(circle at 0% 100%, transparent 24px, #ffffff 24.5px)',
                 }}
