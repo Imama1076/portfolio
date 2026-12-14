@@ -88,10 +88,10 @@ export const Hero: React.FC<HeroProps> = ({
           aria-hidden="true"
         />
 
-        {/* TOP WHITE CUTOUT NOTCHES (Matching ServicesSection signature silhouette) */}
-        <div className="relative z-30 flex items-start justify-between">
-          {/* Top-Left White Notch: Brand Wordmark + Nav Links */}
-          <div className="relative bg-white text-[#111113] rounded-br-[22px] sm:rounded-br-[26px] pr-4 sm:pr-7 pb-2.5 sm:pb-3 pt-1.5 pl-2.5 sm:pl-4 flex items-center gap-3 sm:gap-5">
+        {/* TOP WHITE CUTOUT NOTCHES (Zero subpixel outline seam) */}
+        <div className="relative z-30 flex items-start justify-between -mt-[1px]">
+          {/* Top-Left White Notch: AF Logo + Nav Links */}
+          <div className="relative bg-white text-[#111113] rounded-br-[22px] sm:rounded-br-[26px] pr-4 sm:pr-7 pb-2.5 sm:pb-3 pt-2 pl-2.5 sm:pl-4 flex items-center gap-3 sm:gap-5">
             <button
               type="button"
               onClick={() => navigateTo('hero')}
@@ -120,13 +120,13 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Smooth inverted radial fillets */}
             <div
-              className="pointer-events-none absolute top-0 left-full w-6 h-6"
+              className="pointer-events-none absolute -top-[0.5px] left-full w-6 h-6"
               style={{
                 background: 'radial-gradient(circle at 100% 100%, transparent 24px, #ffffff 24.5px)',
               }}
             />
             <div
-              className="pointer-events-none absolute top-full left-0 w-6 h-6"
+              className="pointer-events-none absolute top-full -left-[0.5px] w-6 h-6"
               style={{
                 background: 'radial-gradient(circle at 100% 100%, transparent 24px, #ffffff 24.5px)',
               }}
@@ -134,7 +134,7 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           {/* Top-Right White Notch: Clean Fitting Hire Me CTA + Mobile Drawer Trigger */}
-          <div className="relative bg-white text-[#111113] rounded-bl-[22px] sm:rounded-bl-[26px] pl-4 sm:pl-6 pb-2.5 sm:pb-3 pt-1.5 pr-3 sm:pr-4 flex items-center gap-2 shrink-0">
+          <div className="relative bg-white text-[#111113] rounded-bl-[22px] sm:rounded-bl-[26px] pl-4 sm:pl-6 pb-2.5 sm:pb-3 pt-2 pr-3 sm:pr-4 flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={onContactClick}
@@ -155,13 +155,13 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Smooth inverted radial fillets */}
             <div
-              className="pointer-events-none absolute top-0 right-full w-6 h-6"
+              className="pointer-events-none absolute -top-[0.5px] right-full w-6 h-6"
               style={{
                 background: 'radial-gradient(circle at 0% 100%, transparent 24px, #ffffff 24.5px)',
               }}
             />
             <div
-              className="pointer-events-none absolute top-full right-0 w-6 h-6"
+              className="pointer-events-none absolute top-full -right-[0.5px] w-6 h-6"
               style={{
                 background: 'radial-gradient(circle at 0% 100%, transparent 24px, #ffffff 24.5px)',
               }}
