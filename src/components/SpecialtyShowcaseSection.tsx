@@ -22,19 +22,11 @@ interface SpecialtyItem {
 const SPECIALTIES: SpecialtyItem[] = [
   {
     id: 'wordpress',
-    label: 'WORDPRESS',
-    summary: 'Custom WordPress websites built for clean brand presentation, speed, and easy content control.',
+    label: 'WORDPRESS & CMS',
+    summary: 'Custom WordPress & CMS websites built for clean brand presentation, speed, and easy content control.',
     stack: 'CMS & eCommerce • WordPress',
     cardIndex: 2,
-    bracketImage: './assets/editorial/modular-ui-3d.jpg',
-  },
-  {
-    id: 'elementor',
-    label: 'ELEMENTOR PRO',
-    summary: 'Modular, responsive Elementor layouts with custom CSS polish and zero messy plugin bloat.',
-    stack: 'Visual Builder • Elementor + Custom CSS',
-    cardIndex: 2,
-    bracketImage: './assets/editorial/arch-mono.jpg',
+    bracketImage: './assets/specialties/cms.jpg',
   },
   {
     id: 'woocommerce',
@@ -42,7 +34,7 @@ const SPECIALTIES: SpecialtyItem[] = [
     summary: 'Complete online stores with structured product catalogs, cart flows, and conversion-focused checkouts.',
     stack: 'eCommerce • WooCommerce & Payments',
     cardIndex: 3,
-    bracketImage: './assets/editorial/ecommerce-studio.jpg',
+    bracketImage: './assets/specialties/woo.jpg',
   },
   {
     id: 'seo-speed',
@@ -50,7 +42,7 @@ const SPECIALTIES: SpecialtyItem[] = [
     summary: 'Core Web Vitals tuning, image optimization, and clean semantic structure built to rank and load fast.',
     stack: 'Search & Performance • Core Web Vitals',
     cardIndex: 1,
-    bracketImage: './assets/editorial/seo-speed-3d.jpg',
+    bracketImage: './assets/specialties/seo.jpg',
   },
   {
     id: 'fast-delivery',
@@ -58,36 +50,36 @@ const SPECIALTIES: SpecialtyItem[] = [
     summary: 'Clear milestones, responsive communication, and focused execution so your website launches on time.',
     stack: 'Workflow • Milestone-Driven Delivery',
     cardIndex: 0,
-    bracketImage: './assets/editorial/hands-typing.jpg',
+    bracketImage: './assets/specialties/fast-delivery.jpg',
   },
   {
     id: 'reliability',
     label: 'RELIABILITY',
     summary: 'Thorough testing before launch, clean HTML/CSS/JS, and AI-powered web solutions built cleanly.',
     stack: 'Web Solutions • HTML, CSS, JS & AI',
-    cardIndex: 3,
-    bracketImage: './assets/editorial/web-devices.jpg',
+    cardIndex: 2,
+    bracketImage: './assets/specialties/cms.jpg',
   },
 ];
 
 const FLANK_CARDS = [
   {
-    image: './assets/editorial/hands-typing.jpg',
+    image: './assets/specialties/fast-delivery.jpg',
     title: 'Fast Delivery',
     subtitle: 'On-time milestone execution',
   },
   {
-    image: './assets/editorial/seo-speed-3d.jpg',
+    image: './assets/specialties/seo.jpg',
     title: 'SEO & Core Web Vitals',
     subtitle: 'Rank higher & load faster',
   },
   {
-    image: './assets/editorial/modular-ui-3d.jpg',
-    title: 'WordPress & Elementor',
+    image: './assets/specialties/cms.jpg',
+    title: 'WordPress & CMS',
     subtitle: 'Modular & easy to edit',
   },
   {
-    image: './assets/editorial/ecommerce-studio.jpg',
+    image: './assets/specialties/woo.jpg',
     title: 'WooCommerce Stores',
     subtitle: 'Built to convert shoppers',
   },
