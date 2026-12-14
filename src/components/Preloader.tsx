@@ -17,10 +17,42 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
     const totalMs = drawMs + scaleMs;
     let fontsReady = false;
 
-    // Warm up key above-the-fold images behind the scenes while preloader animates
-    ['./assets/af-logo.png', './assets/spendaura.webp', './assets/gradora.webp'].forEach((src) => {
+    // Warm up & pre-decode key portfolio images and all Tech Stack icons behind the scenes
+    const warmAssets = [
+      './assets/af-logo.png',
+      './assets/spendaura.webp',
+      './assets/gradora.webp',
+      './assets/foodnexus_thumb.jpg',
+      './assets/coverimage.webp',
+      './assets/wordpress.webp',
+      './assets/editorial/web-bento-3d.jpg',
+      './assets/editorial/modular-ui-3d.jpg',
+      './assets/editorial/ecommerce-studio.jpg',
+      './assets/editorial/seo-speed-3d.jpg',
+      './assets/editorial/web-devices.jpg',
+      './assets/editorial/hands-typing.jpg',
+      './logos/wordpress.webp',
+      './logos/antigravity.webp',
+      './logos/woocommerce.webp',
+      './logos/laravel.webp',
+      './logos/mysql.webp',
+      './logos/elementor.webp',
+      './logos/ai-studio.webp',
+      './logos/javascript.webp',
+      './logos/html5.webp',
+      './logos/css3.webp',
+      './logos/bootstrap.svg',
+      './logos/github.webp',
+      './logos/tailwind.svg',
+    ];
+
+    warmAssets.forEach((src) => {
       const img = new Image();
+      img.decoding = 'async';
       img.src = src;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
     });
 
     if (document.fonts && document.fonts.ready) {

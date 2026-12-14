@@ -81,7 +81,7 @@ export const TechStackSection: React.FC = () => {
                     src={tech.logoUrl}
                     alt={`${tech.name} logo`}
                     className="max-w-full max-h-full object-contain filter drop-shadow brightness-110"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                 </div>
@@ -106,7 +106,7 @@ export const TechStackSection: React.FC = () => {
                     src={tech.logoUrl}
                     alt={`${tech.name} logo`}
                     className="max-w-full max-h-full object-contain filter drop-shadow brightness-110"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                 </div>
