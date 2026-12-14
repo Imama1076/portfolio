@@ -76,7 +76,7 @@ const CLIENT_BENEFITS = [
 ];
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onInquire }) => {
-  const [selectedPillIdx, setSelectedPillIdx] = useState(0);
+  const [selectedPillIdx, setSelectedPillIdx] = useState(3);
   const bentoRef = useRef<HTMLDivElement>(null);
 
   const activePill = FOCUS_PILLS[selectedPillIdx];

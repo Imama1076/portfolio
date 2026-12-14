@@ -95,10 +95,14 @@ export const Hero: React.FC<HeroProps> = ({
             <button
               type="button"
               onClick={() => navigateTo('hero')}
-              className="px-3.5 py-1 rounded-full bg-[#111113] text-white text-xs sm:text-sm uppercase tracking-wide cursor-pointer hover:bg-neutral-800 transition-colors"
-              style={{ fontFamily: '"Antonio", sans-serif' }}
+              className="px-2 py-1 rounded-xl hover:bg-[#f7f6f2] transition-colors cursor-pointer flex items-center justify-center shrink-0"
+              aria-label="Amama Fayyaz Home"
             >
-              AMAMA FAYYAZ
+              <img
+                src="./assets/af-logo.png"
+                alt="Amama Fayyaz Logo"
+                className="h-7 sm:h-8 w-auto object-contain"
+              />
             </button>
 
             <nav className="hidden md:flex items-center gap-5 lg:gap-7">

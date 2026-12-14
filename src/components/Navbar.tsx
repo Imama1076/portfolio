@@ -59,15 +59,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
       }`}
     >
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24 flex items-center justify-between gap-4">
-        {/* Brand Wordmark (Unified Antonio Display Font) */}
+        {/* Brand Logo (Consistent AF Monogram) */}
         <a
           href="#hero"
           onClick={(e) => handleLinkClick(e, 'hero')}
-          className="flex items-center text-xl sm:text-2xl md:text-[26px] font-normal uppercase tracking-wide transition-transform duration-200 hover:scale-[1.02] select-none shrink-0"
-          style={{ fontFamily: '"Antonio", sans-serif' }}
+          className="flex items-center transition-transform duration-200 hover:scale-[1.03] select-none shrink-0"
+          aria-label="Amama Fayyaz Home"
         >
-          <span className="text-white">AMAMA</span>
-          <span className="text-neutral-400 ml-1.5">FAYYAZ</span>
+          <img
+            src="./assets/af-logo.png"
+            alt="Amama Fayyaz Logo"
+            className="h-7 sm:h-8 w-auto object-contain invert brightness-200"
+          />
         </a>
 
         {/* Clean Minimal Desktop Links (No glass pill container) */}
