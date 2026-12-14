@@ -17,7 +17,7 @@ const FOCUS_PILLS = [
       'Modular WordPress & Elementor websites engineered for effortless editing, mobile polish, and fast loading.',
     cornerTitle: 'WEBSITES FOR EVERY STAGE',
     cornerDesc: 'Business websites, portfolios, and agency hubs built cleanly without plugin bloat.',
-    cornerImage: './assets/specialties/wordpress-icon.jpg',
+    cornerImage: './assets/services/wp-portfolio.jpg',
   },
   {
     id: 'woocommerce',
@@ -28,29 +28,29 @@ const FOCUS_PILLS = [
       'Streamlined WooCommerce catalogs, mobile-ready carts, and smooth checkout funnels built from real store experience.',
     cornerTitle: 'STOREFRONT READY',
     cornerDesc: 'Tested product pages, cart flows, and clean merchant dashboards.',
-    cornerImage: './assets/specialties/woo.jpg',
+    cornerImage: './assets/services/woo-bag.jpg',
   },
   {
-    id: 'seo-speed',
-    label: 'SEO & Speed',
-    line1: 'RANK HIGHER &',
-    line2: 'LOAD IN A BLINK',
+    id: 'consultation',
+    label: 'Consultation & Guidance',
+    line1: 'CLEAR STRATEGY &',
+    line2: 'WEBSITE GUIDANCE',
     subtext:
-      'Core Web Vitals optimization, clean semantic markup, image compression, and SEO-friendly page hierarchy.',
-    cornerTitle: 'PERFORMANCE FIRST',
-    cornerDesc: 'Lean assets, structured headings, and fast mobile page speeds.',
-    cornerImage: './assets/specialties/seo.jpg',
+      'One-on-one website consultation, architecture planning, and practical guidance to help your brand launch right.',
+    cornerTitle: 'GUIDED EXECUTION',
+    cornerDesc: 'Honest technical direction, UX clarity, and clear project roadmaps.',
+    cornerImage: './assets/services/consultation.jpg',
   },
   {
-    id: 'reliability',
-    label: 'Reliability',
-    line1: 'DEPENDABLE CODE &',
-    line2: 'CLEAN HANDOVER',
+    id: 'web-solutions',
+    label: 'Website Solutions',
+    line1: 'CUSTOM WEBSITES &',
+    line2: 'DIGITAL SOLUTIONS',
     subtext:
-      'Cross-device tested interfaces in HTML, CSS & JS backed by AI-powered workflows, PHP & MySQL when custom logic is needed.',
-    cornerTitle: '100% RELIABLE UX',
-    cornerDesc: 'Thoroughly tested across screens with security basics and clean structure.',
-    cornerImage: './assets/specialties/reliability.jpg',
+      'End-to-end business websites, AI-powered interfaces, and responsive custom builds tailored for modern brands.',
+    cornerTitle: 'TAILORED WEB BUILDS',
+    cornerDesc: 'Scalable architecture designed for speed, reliability, and growth.',
+    cornerImage: './assets/services/web-solutions.jpg',
   },
 ];
 
@@ -59,19 +59,19 @@ const CLIENT_BENEFITS = [
     title: 'FAST, PREDICTABLE TURNAROUND',
     detail:
       'Clear delivery timelines and quick communication so your business website or online store goes live without delays.',
-    thumb: './assets/editorial/hands-typing.jpg',
+    thumb: './assets/specialties/fast-delivery.jpg',
   },
   {
     title: 'MODULAR WORDPRESS & ELEMENTOR',
     detail:
       'Update text, swap images, or launch new pages yourself without touching fragile code or breaking your layout.',
-    thumb: './assets/editorial/modular-ui-3d.jpg',
+    thumb: './assets/specialties/wordpress-icon.jpg',
   },
   {
     title: 'SEO-READY SPEED & RELIABILITY',
     detail:
       'Lean plugins, optimized assets, mobile-first breakpoints, and tested checkouts built for search visibility and trust.',
-    thumb: './assets/editorial/seo-speed-3d.jpg',
+    thumb: './assets/specialties/seo.jpg',
   },
 ];
 
