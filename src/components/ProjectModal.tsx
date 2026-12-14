@@ -190,20 +190,36 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
 
               {project.modalData.features && project.modalData.features.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {project.modalData.features.map((feat, fIdx) => (
-                    <div
-                      key={fIdx}
-                      className="p-3.5 rounded-xl bg-[#1a1a1a] border border-neutral-800 space-y-1"
-                    >
-                      <h4 className="text-xs sm:text-sm font-semibold text-white">
-                        {feat.title}
-                      </h4>
-                      <p className="text-[11px] sm:text-xs text-neutral-400 leading-relaxed">
-                        {feat.detail}
-                      </p>
-                    </div>
-                  ))}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  {project.modalData.features.map((feat, fIdx) => {
+                    const isWhite = fIdx % 2 === 0;
+                    return (
+                      <div
+                        key={fIdx}
+                        className={`p-4 sm:p-5 rounded-2xl space-y-1.5 transition-colors ${
+                          isWhite
+                            ? 'bg-white text-[#111113] shadow-lg'
+                            : 'bg-[#09090b] text-white border border-white/15'
+                        }`}
+                      >
+                        <h4
+                          className={`text-sm sm:text-base font-semibold uppercase tracking-wide ${
+                            isWhite ? 'text-[#111113]' : 'text-white'
+                          }`}
+                          style={{ fontFamily: '"Antonio", sans-serif' }}
+                        >
+                          {feat.title}
+                        </h4>
+                        <p
+                          className={`text-xs leading-relaxed ${
+                            isWhite ? 'text-[#52525b]' : 'text-neutral-300'
+                          }`}
+                        >
+                          {feat.detail}
+                        </p>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 
@@ -212,9 +228,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   {project.modalData.metricsBreakdown.map((m, mIdx) => (
                     <div
                       key={mIdx}
-                      className="p-3 rounded-lg bg-[#181818] border border-neutral-800/80"
+                      className="p-3.5 rounded-xl bg-[#09090b] border border-white/15"
                     >
-                      <span className="block text-[10px] font-mono uppercase tracking-wider text-neutral-500">
+                      <span className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400">
                         {m.label}
                       </span>
                       <span className="block text-xs sm:text-sm font-semibold text-white mt-0.5">

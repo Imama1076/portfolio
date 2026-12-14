@@ -134,25 +134,29 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
       className="w-full bg-[#0a0a0a] text-white border-b border-neutral-800 relative select-none overflow-hidden"
       id="work"
     >
-      {/* Full-Width Minimal White Trust Strip matching clean horizontal reference bar */}
-      <div className="w-full bg-white text-[#191817] border-y border-[#e5e2da] py-5 sm:py-6 px-4 sm:px-8 lg:px-14">
-        <div
-          ref={stripRef}
-          className="w-full max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-4 gap-x-4 lg:gap-0 lg:divide-x lg:divide-[#e5e2da]"
-        >
-          {TRUST_STRIP_ITEMS.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.label}
-                className={`flex items-center justify-center gap-2.5 px-3 sm:px-5 py-1 text-xs sm:text-sm font-sans font-medium text-[#191817] tracking-wide ${idx === TRUST_STRIP_ITEMS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
-                  }`}
-              >
-                <Icon className="w-4 h-4 sm:w-[17px] sm:h-[17px] text-[#191817] shrink-0 stroke-[1.75]" />
-                <span className="leading-tight text-left">{item.label}</span>
-              </div>
-            );
-          })}
+      {/* Full-Width Minimal White Trust Marquee Loop (Shows 2-3 items at a time on mobile, smooth continuous loop) */}
+      <div
+        className="w-full bg-white text-[#111113] border-y border-[#e6e4de] py-5 sm:py-6 overflow-hidden relative"
+        style={{
+          maskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+        }}
+      >
+        <div ref={stripRef} className="animate-marquee-slow flex items-center whitespace-nowrap">
+          {[...TRUST_STRIP_ITEMS, ...TRUST_STRIP_ITEMS, ...TRUST_STRIP_ITEMS, ...TRUST_STRIP_ITEMS].map(
+            (item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={`${item.label}-${idx}`}
+                  className="flex items-center gap-2.5 sm:gap-3 px-6 sm:px-10 lg:px-12 border-r border-[#e6e4de] text-sm sm:text-base font-sans font-semibold text-[#111113] tracking-normal shrink-0"
+                >
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#111113] shrink-0 stroke-[1.8]" />
+                  <span>{item.label}</span>
+                </div>
+              );
+            }
+          )}
         </div>
       </div>
 
@@ -174,7 +178,7 @@ export const ProductionSystemsSection: React.FC<ProductionSystemsSectionProps> =
 
           <div className="lg:col-span-7 text-left lg:text-right">
             <p
-              className="text-3xl sm:text-5xl md:text-6xl xl:text-[62px] font-normal uppercase tracking-wide text-white leading-[0.95]"
+              className="text-3xl sm:text-5xl md:text-6xl xl:text-[62px] font-normal uppercase tracking-wide text-white leading-[1.12] sm:leading-[1.08]"
               style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
             >
               OUR WEBSITES ARE

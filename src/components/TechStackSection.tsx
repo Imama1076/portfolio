@@ -30,35 +30,80 @@ export const TechStackSection: React.FC = () => {
   return (
     <section
       id="tech-stack"
-      className="w-full bg-[#080808] text-white border-y border-[#1c1917] py-16 sm:py-20 md:py-28 overflow-hidden relative select-none"
+      className="w-full bg-white px-2 sm:px-3 md:px-4 py-4 sm:py-6 overflow-hidden relative select-none"
     >
-      <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20 xl:px-24 mb-10 sm:mb-14 md:mb-16 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-800/80 pb-6">
-          <motion.div
-            initial={{ opacity: 0, x: -48 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.25 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-2.5 will-change-transform"
-          >
-            <h2
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light uppercase tracking-wide text-white leading-none"
-              style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 300 }}
-            >
-              TECH STACK &amp; SKILLS
-            </h2>
-          </motion.div>
-          <motion.p
-            initial={{ opacity: 0, x: 48 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.25 }}
-            transition={{ duration: 0.7, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xs sm:text-sm text-neutral-400 max-w-sm font-sans leading-relaxed md:text-right will-change-transform"
-          >
-            WordPress, Elementor &amp; WooCommerce at the core — backed by HTML, CSS, JavaScript, PHP, Laravel &amp; MySQL.
-          </motion.p>
+      {/* Signature Cutout Bento Shape matching Hero, Manifesto, and Services */}
+      <div className="relative rounded-[24px] sm:rounded-[28px] bg-[#09090b] text-white overflow-hidden flex flex-col justify-between">
+        {/* TOP WHITE CUTOUT NOTCHES */}
+        <div className="relative z-20 flex items-start justify-between">
+          <div className="relative bg-white text-[#111113] rounded-br-[22px] sm:rounded-br-[24px] pr-4 sm:pr-7 pb-2.5 sm:pb-3 pt-1.5 pl-2.5 sm:pl-4 flex items-center gap-2">
+            <span className="px-3 py-1 rounded-full bg-[#111113] text-white text-[10px] sm:text-xs font-mono uppercase tracking-wider font-semibold">
+              Tech Stack
+            </span>
+            <span className="hidden sm:inline-block text-xs font-mono text-[#52525b]">
+              Core Tools &amp; Frameworks
+            </span>
+            <div
+              className="pointer-events-none absolute top-0 left-full w-6 h-6"
+              style={{
+                background: 'radial-gradient(circle at 100% 100%, transparent 24px, #ffffff 24.5px)',
+              }}
+            />
+            <div
+              className="pointer-events-none absolute top-full left-0 w-6 h-6"
+              style={{
+                background: 'radial-gradient(circle at 100% 100%, transparent 24px, #ffffff 24.5px)',
+              }}
+            />
+          </div>
+
+          <div className="relative bg-white text-[#111113] rounded-bl-[22px] sm:rounded-bl-[24px] pl-4 sm:pl-7 pb-2.5 sm:pb-3 pt-1.5 pr-2.5 sm:pr-4">
+            <span className="px-2 sm:px-3 py-1 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-[#52525b] font-semibold">
+              Production Ready
+            </span>
+            <div
+              className="pointer-events-none absolute top-0 right-full w-6 h-6"
+              style={{
+                background: 'radial-gradient(circle at 0% 100%, transparent 24px, #ffffff 24.5px)',
+              }}
+            />
+            <div
+              className="pointer-events-none absolute top-full right-0 w-6 h-6"
+              style={{
+                background: 'radial-gradient(circle at 0% 100%, transparent 24px, #ffffff 24.5px)',
+              }}
+            />
+          </div>
         </div>
-      </div>
+
+        <div className="py-12 sm:py-16 md:py-20">
+          <div className="w-full px-5 sm:px-10 md:px-14 lg:px-20 mb-10 sm:mb-14 relative z-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+              <motion.div
+                initial={{ opacity: 0, x: -48 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.25 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-2.5 will-change-transform"
+              >
+                <h2
+                  className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light uppercase tracking-wide text-white leading-none"
+                  style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 300 }}
+                >
+                  TECH STACK &amp; SKILLS
+                </h2>
+              </motion.div>
+              <motion.p
+                initial={{ opacity: 0, x: 48 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.25 }}
+                transition={{ duration: 0.7, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="text-xs sm:text-sm text-neutral-400 max-w-sm font-sans leading-relaxed md:text-right will-change-transform"
+              >
+                WordPress, Elementor &amp; WooCommerce at the core — backed by HTML, CSS, JavaScript, PHP, Laravel &amp; MySQL.
+              </motion.p>
+            </div>
+          </div>
 
       {/* Marquee Display with graceful horizontal edge fade */}
       <div
@@ -116,6 +161,8 @@ export const TechStackSection: React.FC = () => {
               </div>
             ))}
           </div>
+        </div>
+      </div>
         </div>
       </div>
     </section>

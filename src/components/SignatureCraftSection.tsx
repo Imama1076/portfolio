@@ -94,7 +94,7 @@ export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-4 space-y-4 text-left will-change-transform pointer-events-auto"
         >
-          <p className="text-base sm:text-lg md:text-[20px] font-mono uppercase tracking-[0.1em] text-[#191817] font-semibold leading-snug max-w-md">
+          <p className="text-base sm:text-lg md:text-xl font-sans font-semibold text-[#111113] leading-snug tracking-normal max-w-md">
             Launch your next website with trusted WordPress &amp; web solutions.
           </p>
           <p className="text-sm sm:text-base text-[#5a5750] max-w-md leading-relaxed font-sans">
@@ -210,10 +210,10 @@ export const SignatureCraftSection: React.FC<SignatureCraftSectionProps> = ({
           className="overflow-hidden w-full border-t border-[#e6e4de] pt-3 will-change-transform"
         >
           <h3
-            className="text-[12.5vw] sm:text-[11.8vw] md:text-[11.2vw] font-normal uppercase text-[#111113] leading-[0.88] tracking-tight text-center w-full whitespace-nowrap select-none"
+            className="text-[13vw] sm:text-[12.2vw] md:text-[11.6vw] font-normal uppercase text-[#111113] leading-[0.88] tracking-tight text-center w-full whitespace-nowrap select-none"
             style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
           >
-            TRUSTED BY BRANDS
+            TRUSTED BY CLIENTS
           </h3>
         </motion.div>
       </div>

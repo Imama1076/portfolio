@@ -5,10 +5,10 @@ import { getLenis } from '../hooks/useSmoothScroll';
 import { ParticleLogoCanvas } from './ParticleLogoCanvas';
 
 const TYPEWRITER_PHRASES = [
-  'amama fayyaz',
-  'a wordpress developer',
-  'an ai web builder',
-  'an ecommerce specialist',
+  'Amama Fayyaz',
+  'a WordPress Developer',
+  'an AI Web Builder',
+  'an eCommerce Specialist',
 ];
 
 export const NarrativeSection: React.FC = () => {
@@ -125,7 +125,7 @@ export const NarrativeSection: React.FC = () => {
                 style={{ fontFamily: '"Antonio", sans-serif', fontWeight: 400 }}
               >
                 Hello, I&apos;m{' '}
-                <span className="font-editorial-italic lowercase text-[#52525b] tracking-tight inline-block">
+                <span className="font-editorial-italic text-[#52525b] tracking-tight inline-block">
                   {typedText}
                   <span
                     className="inline-block w-[2px] h-[0.78em] bg-[#111113] ml-1 align-middle animate-pulse"
